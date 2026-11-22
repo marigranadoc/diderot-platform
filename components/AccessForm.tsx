@@ -67,7 +67,10 @@ export default function AccessForm({mode}: {mode: 'signup' | 'recovery'}) {
         if (identityError || !data.user) {setCanChangePassword(false);setMessage('Sua sessão expirou. Solicite um novo link.');return;}
         const {error} = await client.auth.updateUser({password});
         if (error) {setMessage('Não foi possível alterar a senha. Tente novamente ou solicite outro link.');return;}
-        setMessage('Senha alterada. Você pode voltar à sua conta.');
+        setMessage('Senha alterada. Abrindo sua conta…');
+        setSuccess(true);setPassword('');setConfirmation('');
+        window.location.replace('/conta');
+        return;
       } else {
         const {error} = await client.auth.resetPasswordForEmail(email.trim(),{redirectTo:`${window.location.origin}/recuperar-acesso`});
         if (error) {setMessage('Não foi possível solicitar o link agora. Tente novamente em instantes.');return;}

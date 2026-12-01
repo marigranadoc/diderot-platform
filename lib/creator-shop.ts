@@ -1,7 +1,7 @@
 export const shopColumns='id,slug,document,published_document,is_published,revision,published_at';
 export const layouts=[{value:'shelves',name:'Prateleiras',description:'Produtos organizados em uma grade.'},{value:'editorial',name:'Editorial',description:'Imagem e recomendações com mais contexto.'},{value:'square_posts',name:'Posts quadrados',description:'Fotos em proporção quadrada.'},{value:'vertical_posts',name:'Posts verticais',description:'Conteúdo em formato retrato.'},{value:'horizontal_posts',name:'Posts horizontais',description:'Imagens em formato paisagem.'}] as const;
 export type ShopLayout=typeof layouts[number]['value'];
-export type ShopItem={id:string;source_slug:string|null;name:string;brand:string;description:string;category:string;price_cents:number|null;url:string;image_path:string|null;visible:boolean;is_affiliate:boolean};
+export type ShopItem={brand_product_id?:string|null;brand_product_revision?:number;id:string;source_slug:string|null;name:string;brand:string;description:string;category:string;price_cents:number|null;url:string;image_path:string|null;visible:boolean;is_affiliate:boolean};
 export type ShopPost={id:string;title:string;caption:string;image_path:string|null;visible:boolean;item_ids:string[]};
 export type ShopSection={id:string;title:string;visible:boolean};
 export type ShopCollection={id:string;title:string;description:string;layout:ShopLayout;visible:boolean;item_ids:string[];post_ids:string[];section_id?:string;archived?:boolean};

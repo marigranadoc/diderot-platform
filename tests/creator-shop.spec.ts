@@ -197,3 +197,32 @@ test('SHOP-16 foto: navegador sem encoder WebP envia PNG com extensão e conteú
 test('SHOP-17 foto: falha de rede permite nova tentativa sem perder a preparação',async({page})=>{
  const state=await setup(page);await page.getByRole('button',{name:'Produtos',exact:true}).click();await page.getByRole('button',{name:'Adicionar produto',exact:true}).click();await page.getByLabel('Nome do produto',{exact:true}).fill('Meu produto preservado');let attempts=0;await page.route('**/storage/v1/object/diderot-media/**',r=>{attempts++;return r.fulfill(attempts===1?{status:503,json:{message:'temporary outage'}}:{json:{Id:crypto.randomUUID(),Key:new URL(r.request().url()).pathname.split('/object/')[1]}});});await page.getByLabel('Escolher foto do produto',{exact:true}).setInputFiles('public/products/bolsa-oliva.webp');await page.getByRole('button',{name:'Tentar enviar foto novamente',exact:true}).click();await expect(page.getByText('Foto enviada. Salve o formulário para guardar a alteração.',{exact:true})).toBeVisible();await expect(page.getByLabel('Nome do produto',{exact:true})).toHaveValue('Meu produto preservado');expect(attempts).toBe(2);expect(state.requests).toHaveLength(0);
 });
+
+test('SHOP-18 dono copia link da própria loja; outra loja mantém explorar',async({page},info)=>{
+ await setup(page);
+ await page.route('**/rest/v1/creator_shops**',route=>{const url=new URL(route.request().url());return route.fulfill({json:url.searchParams.get('slug')==='eq.clara-demonstracao'?{id:'22222222-2222-4222-8222-222222222222'}:null});});
+ await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value:string)=>{(window as unknown as {copiedShop:string}).copiedShop=value;}}}));
+ await page.goto('/loja/clara-demonstracao');
+ await expect(page.locator('.own-shop-profile').getByRole('button',{name:'Compartilhar loja',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Explore minhas escolhas ↓',exact:true})).toHaveCount(0);
+ await page.locator('.own-shop-profile').getByRole('button',{name:'Compartilhar loja',exact:true}).click();
+ await expect(page.getByText('Link da loja copiado.',{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>(window as unknown as {copiedShop:string}).copiedShop)).toBe('http://127.0.0.1:3101/loja/clara-demonstracao');
+ await page.route('**/rest/v1/creator_shops**',route=>route.fulfill({json:null}));
+ await page.reload();
+ await expect(page.getByRole('link',{name:'Explore minhas escolhas ↓',exact:true})).toBeVisible();
+ await expect(page.locator('.own-shop-profile').getByRole('button',{name:'Compartilhar loja',exact:true})).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ if(info.project.name==='celular'){
+  expect(await page.locator('.product-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
+  await expect(page.getByRole('button',{name:'Abrir menu',exact:true})).toBeVisible();
+  await page.screenshot({path:'../../work/storefront-mobile-30-11.png',fullPage:true});
+ }
+});
+
+test('SHOP-19 produto aprovado mantém referência canônica ao salvar e impede edição de dados da marca',async({page})=>{
+ const state=await setup(page);await fillProfile(page);await page.getByRole('button',{name:'Produtos',exact:true}).click();
+ await page.route('**/rest/v1/published_brand_products**',r=>r.fulfill({headers:{'content-range':'0-0/1','access-control-expose-headers':'Content-Range'},json:[{product_id:'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',product_revision:4,name:'Produto da marca aprovado',brand:'Marca aprovada',description:'Minha recomendação',category:'Moda',price_cents:12000,destination_url:'https://www.shopdiderot.com/',image_path:id+'/brand/22222222-2222-4222-8222-222222222222.png',availability:'available'}]}));
+ await page.getByText('Produtos aprovados das marcas',{exact:true}).click();await page.getByRole('button',{name:'Adicionar Produto da marca aprovado à loja',exact:true}).click();
+ await expect(page.getByLabel('Nome do produto',{exact:true})).toHaveCount(0);await expect(page.getByLabel('Escolher foto do produto',{exact:true})).toHaveCount(0);await saveProduct(page);await saved(page);expect(state.row!.document.items[0]).toMatchObject({brand_product_id:'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',brand_product_revision:4,price_cents:12000,url:'https://www.shopdiderot.com/'});
+});

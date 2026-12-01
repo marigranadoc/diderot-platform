@@ -1,6 +1,6 @@
 # PRD Diderot — produto, implementação e próximos passos
 
-**Versão:** 1.13 — fotos com enquadramento e interações móveis · **Atualizado em:** 19/11/2026 · **Base de implementação:** incrementos 26–46, nos ambientes e limites de suas evidências; [plano de lançamento do MVP](PLANO-LANCAMENTO-MVP.md) e [mapa de telas e fluxos](TELAS-FLUXOS-SHOPMY.md).
+**Versão:** 1.17 — Ship Mode e contrato mínimo UGC + lojas · **Atualizado em:** 19/11/2026 · **Base de implementação:** incrementos 26–47; diagnóstico 48, nos ambientes e limites de suas evidências; [plano de lançamento do MVP](PLANO-LANCAMENTO-MVP.md) e [mapa de telas e fluxos](TELAS-FLUXOS-SHOPMY.md).
 
 **Estado:** documento de referência para desenvolvimento. O estado implementado está documentado; as decisões de produto propostas estão identificadas e ainda precisam ser validadas. Não representa conclusão dos módulos futuros nem lançamento integral do MVP.
 
@@ -883,3 +883,88 @@ Interações: controles de visibilidade com aparência de alternância e semânt
 Verificação: testes de recorte/cancelamento, pixels e arquivo enviado, formatos alternativos, retry, perfil/marca, teclado e larguras móveis. SQL isolado com rollback valida formatos, titular/pasta, MIME inconsistente e rejeição de SVG. Envios reais autorizados somente na conta fictícia, sem salvar/publicar loja. Não afirmar execução em iPhone físico: a ausência de encoder WebP é reproduzida no navegador de teste. [Detalhes e evidências](FOTOS-INTERACOES-MOBILE.md).
 
 Entrega do incremento 46: [PR #2](https://github.com/marigranadoc/diderot-platform/pull/2) incorporado e publicado, código 24ea3cf / merge a9aaf9e; Vercel success. Regressão 90/90 e finais 18/18, sem acumular rodadas como auditoria integral; SQL com rollback aprovado. [Validação publicada](evidencias/fotos-interacoes-publicacao.json): upload PNG real e leitura da prévia na conta fictícia, três contas em 390/1440 px, nenhuma escrita REST de loja/perfil ou publicação.
+
+## 47. Catálogo privado da marca — 19/11/2026
+
+Próxima fundação da etapa 3 do plano de lançamento. Rota /painel/marca/produtos, acessível pelo painel e pela navegação da marca. Cadastro em três etapas: identificação/preço/SKU; foto/link/descrição/disponibilidade/variações; revisão. Editar, arquivar e restaurar com confirmação, releitura e histórico de versões. Produto novo recebe UUID estável; SKU não vazio é único por marca, sem distinção de maiúsculas.
+
+Escopo desta entrega: nome, descrição, categoria Moda/Beleza/Casa, preço opcional em BRL conforme limites existentes de preço da plataforma, SKU opcional, foto própria com proporção preservada, destino HTTPS opcional, disponibilidade declarada e até 30 variações textuais. Não há estoque/preço/SKU individual por variação, comissão ou importação. Nome/categoria são exigidos; rascunhos podem estar incompletos. Não anunciar uma oferta como pronta para publicação apenas porque foi salva.
+
+A marca responsável com e-mail confirmado altera o catálogo. Membros consultam produtos, fotos vinculadas e histórico; outra organização e visitante não acessam. Preferência de cadastro ou metadata não concede autorização. Tabelas sem gravação direta pelo cliente; RPC guardado preenche autoria, revisão e registros de alteração. Histórico contém as versões privadas e é imutável para o cliente. Interface exibe as últimas 20 alterações; banco preserva todas.
+
+Repetir a mesma solicitação com payload idêntico retorna o recibo sem duplicar produto/histórico. Nova alteração com revisão antiga é recusada; campos continuam no formulário. Falha na releitura não deve anunciar sucesso. Busca por nome e paginação de 20 registros são feitas na consulta autorizada; trocar marca reinicia o contexto e respeita o vínculo daquela organização. Troca fica bloqueada enquanto o formulário está aberto.
+
+Catálogo privado não participa do catálogo público legado nem fica disponível aos creators. Administração mínima, aprovação e projeção pública por identidade canônica continuam pendentes; não copiar produtos para o catálogo de demonstração, criar botão de publicação inoperante ou abrir fotos para visitantes. A publicação futura deve preservar a identidade do produto e expor apenas os campos aprovados.
+
+[Contrato, permissões e evidências](CATALOGO-MARCA.md). Testes SQL isolados com rollback, interface com contratos de rede e jornada em leitura devem ser reportados separadamente. Não criar dados reais de marca nem usar serviços financeiros para testar.
+
+
+## Incremento 48 — fechamento do MVP (19/11/2026)
+
+[Diagnóstico completo, matriz crítica, recortes e critérios de aceite](FECHAMENTO-MVP-0.1.md). Incremento 46 publicado; catálogo 47 local sem validação final. Última rodada: 1 aprovado, 3 falhas e 14 não executados. Correção de marco main feita em fonte, ainda sem revalidação. A revisão automática de permissões impediu atualizar o servidor por limite de uso; ação não executada, sem contorno e sem novo deploy.
+
+Bloqueador confirmado: favoritos persistidos referenciam public.products; CreatorShopView apresenta salvar apenas para source_slug. Itens próprios/manuais do creator não completam a jornada de lista de desejos. Falta também conciliar favoritos de visitante e conta. Cadastro/recuperação exigem homologar entrega e uso dos e-mails, onboarding e retorno ao domínio oficial.
+
+Administração, catálogo publicado, campanhas operacionais, candidatura/seleção, perfil profissional público, contratação/direitos, entrega/revisão e financeiro/atribuição continuam lacunas para o PRD integral. Suporte/regras, conteúdo autorizado, isolamento de fixtures e homologação móvel também são gates de abertura.
+
+Decisão pendente da usuária: piloto restrito de lojas/listas de desejos ou UGC + Creator Commerce desde a primeira versão. A recomendação do piloto não exclui UGC do produto-alvo nem constitui aprovação. Depois da escolha, congelar escopo 0.1 e implementar somente bloqueadores correspondentes; refinamentos ficam para 0.2. Nenhuma funcionalidade nova ou dado real alterado nesta auditoria.
+
+
+## Decisão de lançamento aprovada — 19/11/2026
+
+A usuária escolheu UGC + lojas desde o primeiro lançamento, incluindo campanhas, candidaturas, contratação e entrega, sem garantir este fim de semana. Esta decisão substitui a pendência de escolha registrada no diagnóstico 48. A alternativa de piloto apenas de lojas não foi selecionada; UGC continua obrigatório na 0.1. [Contrato e critérios de aceite](FECHAMENTO-MVP-0.1.md).
+
+Ordem de dependências: finalizar/homologar catálogo privado → administração e publicação comercial → campanhas e perfis profissionais → candidaturas/seleção → contrato/direitos/aceites → entrega privada/versionada/revisão/aprovação. Favoritos próprios, continuidade visitante–conta, Auth, conteúdo real e homologação móvel são bloqueadores transversais. Preservar UI aprovada e adiar refinamentos não essenciais.
+
+Provedor, cobrança/repasse e fonte de comissões ainda não escolhidos. A decisão de escopo não autoriza financeiro em produção nem receita simulada. Não declarar lançamento aprovado antes de fechar a operação e comprovar as quatro jornadas. Catálogo 47 segue sem revalidação final por bloqueio da revisão automática de permissões já registrado; nenhuma nova aprovação ou deploy foi inferida desta escolha.
+
+
+## 49. Ship Mode — execução fechada e prova de conclusão
+
+Diretriz expressa da usuária em 19/11: [MVP na raiz](../MVP.md), [estado curto](../PROGRESS.md) e [método](SHIP-MODE.md), com regras incorporadas ao AGENTS existente. Não recomeçar a aplicação nem criar outro PRD. Uma tarefa por vez, preservar o que funciona e não refinar antes de concluir o MVP.
+
+O primeiro lançamento continua com UGC + lojas: campanha pode ser operada/publicada pelo administrador, creator se candidata, operador seleciona, partes registram condições/direitos/aceites e creator entrega para análise/revisão/aprovação. Dashboards sofisticados de marcas e automação financeira deixam de bloquear a 0.1; operação inicial de marca pelo administrador e pagamentos manuais registrados são aceitos pelo recorte. Meio de pagamento, regras comerciais e responsáveis ainda precisam ser definidos antes da abertura; não habilitar financeiro em produção. Registrar clique não significa comprovar venda ou comissão.
+
+O MVP controla somente as entregas mínimas, preservando requisitos futuros no PRD. A tarefa ativa é fechar a fatia catálogo privado → revisão administrativa → releitura/histórico; publicação/projeção pública e uso na loja são a fatia seguinte. Código em verificação não é funcionalidade concluída. As regras de DONE exigem ambiente identificado e prova UI → backend/banco → UI, persistência, erros, permissões e testes/build pertinentes.
+
+
+## 50. Revisão privada do catálogo — fatia MVP-003A
+
+[Contrato e evidências](REVISAO-CATALOGO.md). Implementados envio da versão salva pela marca, fila /admin com privilégio registrado no servidor, aprovação/ajustes/suspensão com motivo, recibo idempotente, concorrência, histórico e invalidação após editar/arquivar. A identidade administrativa indicada pela usuária recebeu papel general em operação separada autorizada; nenhum e-mail/ID entra no documento. Migrações aplicadas e fixture SQL revertida aprovada; build local aprovado e navegação real somente leitura da marca fictícia aprovada. Testes finais da revisão em andamento. Não declarar publicação comercial, administração completa ou lançamento concluídos. [Estado único da tarefa](../PROGRESS.md).
+
+
+## MVP-003A — homologação real concluída em 19/11/2026
+
+Status: DONE para a fatia privada local, sem deploy. Produto fictício criado pela interface da marca, foto enviada, salvo e enviado para revisão; estado Em análise confirmado após reload. Administrador real acessou a fila e confirmou aprovação (confirmação final feita pela usuária após encerramento do controle do navegador). Consulta no banco comprovou approved, revisão 2, produto draft e histórico submitted → approved com motivo. Script verify-review-readback.mjs confirmou na sessão real da marca a aprovação, histórico e persistência após reload, saída REAL_BRAND_DECISION_HISTORY_RELOAD_OK. Nenhuma oferta pública, produto real ou financeiro alterado. Registro fictício privado mantido para evidência; não publicar no catálogo comercial.
+
+Evidências complementares preservadas: build aprovado, 32/32 testes dirigidos de interface e fixture SQL com rollback. Esses resultados são distintos da jornada real agora comprovada. Próxima tarefa: MVP-003B — publicação segura da versão aprovada e uso na loja do creator.
+
+## 51. Ajuste da loja própria e composição mobile — 30/11/2026
+
+Requisito solicitado nas imagens IMG_1185.PNG/IMG_1187.PNG: perfil centralizado, avatar circular, nome serifado, bio e ícones sociais; cabeçalho escuro com busca/menu, seções horizontais e produtos em duas colunas no celular. Não inventar contagens de seguidores, rankings ou vínculos comerciais a partir da referência.
+
+Na rota pública /loja/[slug], o usuário autenticado que possui a loja vê Compartilhar loja no CTA principal, com ícone de link. Clique copia o endereço canônico dessa loja e confirma Link da loja copiado. Visitante ou outra conta mantém Explore minhas escolhas. Vínculo verificado pela tabela própria com RLS e identidade; slug ou nome iguais não concedem autorização. Falha ao verificar não exibe controle de dono. Compartilhamento não concede edição.
+
+Implementação local compilada e verificada: SHOP-07/18, 4/4, computador/celular, rodada final 20,0s; captura mobile inspecionada. Publicação enviada ao main 1522db8ae9c140858a87e6bbfdfa075c91ed4c71; confirmar status/dominio no progresso. Não corresponde a aceite integral MVP-001/MVP-002.
+
+## 30/11/2026 — Fechamento MVP-001 e MVP-002
+
+Status: **DONE para ambos**, conforme docs/ACEITE-CONTAS-LOJAS.md, que substitui as pendências históricas desses dois módulos. Cadastro real confirmado pela usuária abriu onboarding; agente concluiu etapas na categoria previamente escolhida e observou painel/perfil persistidos após reload. Novos login/logout pessoal e recuperação real comprovados. Perfis fictícios de descobertas e marca salvos e relidos, nomes originais restaurados e organização preservada. Sessão de marca encerrada.
+
+MVP-002: edição real a 390px gravou/releu alteração privada, depois restaurada. Recorte móvel abriu, zoom e cancelamento funcionaram sem overflow; recorte salvo/publicado já comprovado no desktop. Clique real de Compartilhar loja pela dona seguido de colagem confirmou URL canônica; API de clipboard da extensão retornava vazio, por isso confirmação feita por colagem no campo de busca da própria loja e campo limpo após teste. Não é falha de cópia da Diderot.
+
+Verificações complementares preservadas: 62/62 contratos de contas/lojas, fixtures SQL revertidas, builds aprovados, última rodada SHOP-07/18 4/4 e check. Deploy 1522db8 success, HTTP público 200 e CSS mobile conferido. Nenhuma alegação de Safari físico ou pagamentos/vendas. Favicon e ausência de Lovable verificados. Não há aceite pendente dentro de MVP-001/002; MVP inteiro ainda depende de MVP-003 a MVP-012.
+
+Próxima tarefa do contrato: retomar MVP-003B (publicação segura de catálogo e vínculo canônico à loja), que permanece incompleto. Não executar migração inacabada sem validar e não iniciar refinamentos visuais novos por conta própria.
+
+## 30/11/2026 — MVP-003B: publicação e vínculo canônico
+
+Implementados publicação/retirada administrativa separada da aprovação, motivo obrigatório, recibo idempotente e releitura de confirmação. A projeção pública contém somente a versão aprovada e não expõe documentos/históricos privados. Edição, suspensão ou arquivamento retiram a oferta transacionalmente.
+
+O creator encontra o seletor Produtos aprovados das marcas em Minha loja → Produtos. Busca e paginação consultam a projeção pública. A escolha mantém identidade e versão do produto; nome, marca, preço, destino e imagem são normalizados no servidor e não podem ser alterados pelo creator. Descrição autoral, visibilidade e associação a coleções continuam editáveis. Referência retirada impede salvar até remover ou atualizar o item; a vitrine pública já o omite sem exigir uma nova publicação da loja.
+
+Migração canônica aplicada: 20261201011323_shop_brand_catalog, data do ledger em UTC. Não reescreveu lojas existentes. A leitura pública filtra itens e referências de coleções/posts após retirada ou mudança de versão. Uma versão nova aprovada não ressuscita automaticamente um snapshot antigo. URLs de mídia assinadas já emitidas podem continuar válidas por até 15 minutos; a retirada impede novas autorizações e novas leituras da oferta, sem prometer apagar caches existentes.
+
+Verificação atual: build aprovado após correção do rótulo acessível do motivo. Rodada única brand-products/catalog-reviews/creator-shop, seleção BP-|CR-|CP-|SHOP-03|SHOP-19: 40/40 aprovados, 2,5 minutos, sem skips, em Chrome 1440/390 px. Fixture shop-brand-catalog.sql: shop_brand_catalog_passed, rollback, incluindo autorização, concorrência, recibos, canonicalização de payload forjado, loja pública, retirada, mídia e não reaparecimento de versão antiga. Mocks de interface e transação SQL isolada são provas distintas.
+
+Homologação administrativa de publicação → seleção pelo creator → leitura anônima → retirada ainda pendente. Usuária disponibilizou a sessão; o controle do Chrome foi interrompido ao não conseguir identificar com segurança o endereço da janela. Não solicitar senha nem tratar essa falha de controle como falha funcional da aplicação. Não marcar MVP-003 DONE nem avançar para campanhas sem fechar a prova restante. Nenhum produto real ou financeiro alterado.

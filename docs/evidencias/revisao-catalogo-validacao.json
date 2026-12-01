@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-19",
+  "task": "MVP-003A",
+  "status": "private_slice_done_local_not_deployed",
+  "migrations": [
+    "20261119212425_catalog_product_reviews",
+    "20261119212513_catalog_review_decision_reason"
+  ],
+  "sql": {
+    "redBeforeMigration": "missing private administrator table",
+    "failureAfterMigration": "ambiguous reason variable and column during decision",
+    "fix": "separate migration renames local variable",
+    "result": "catalog_product_reviews_passed",
+    "rolledBack": true,
+    "coverage": [
+      "owner submission and organization isolation",
+      "metadata cannot grant role; direct writes denied",
+      "confirmed reviewer; own organization decision denied",
+      "mandatory reason; immutable receipt; optimistic revision",
+      "resubmit after rejection; approval; suspension",
+      "archive invalidates prior revision",
+      "only submitted/current media readable",
+      "revocation checked in database; anonymous denied"
+    ]
+  },
+  "administratorGrant": {
+    "role": "general",
+    "explicitlyAuthorized": true,
+    "confirmedAccount": true,
+    "verifiedInDatabase": true,
+    "privateAuditTrail": true,
+    "personalIdentifiersOmitted": true
+  },
+  "build": "passed with admin route after accessibility label correction",
+  "readOnlyReal": {
+    "origin": "http://127.0.0.1:3002",
+    "results": [
+      {
+        "width": 390,
+        "businessWrites": 0,
+        "pageErrors": 0,
+        "threeStagesAndCancel": true,
+        "administrativeAccessDenied": true
+      },
+      {
+        "width": 1440,
+        "businessWrites": 0,
+        "pageErrors": 0,
+        "threeStagesAndCancel": true,
+        "administrativeAccessDenied": true
+      }
+    ]
+  },
+  "browserRuns": [
+    {
+      "stats": {
+        "startTime": "2026-11-19T21:28:30.053Z",
+        "duration": 199960.782,
+        "expected": 10,
+        "skipped": 19,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "reason": "10 passed, 3 failed, 19 not executed. Accessible names changed with select options/textarea content; explicit labels added and build passed."
+    },
+    {
+      "stats": {
+        "startTime": "2026-11-19T21:33:46.358Z",
+        "duration": 121123.472,
+        "expected": 32,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reason": "32/32 aprovados em computador e celular, sem skips/retries/flaky; mocks de catálogo e decisões, separados da fixture SQL."
+    }
+  ],
+  "limits": [
+    "No deployment of this module",
+    "Browser mocked writes and rolled-back SQL are separate evidence",
+    "Approval private; no public projection or creator catalog relation yet",
+    "No production financial services used"
+  ],
+  "realJourney": {
+    "submission": "real brand UI save, upload, submit and reload passed",
+    "decision": "real administrator UI; final confirmation performed by user",
+    "database": "approved revision 2; submitted and approved events; product remains draft",
+    "brandReadback": "REAL_BRAND_DECISION_HISTORY_RELOAD_OK",
+    "published": false
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-19T17:41:35.087Z",
+  "sql": {
+    "result": "brand_product_drafts_passed",
+    "rolledBack": true,
+    "migrations": [
+      "20261119171056_brand_product_drafts",
+      "20261119171439_brand_product_media_access"
+    ],
+    "coverage": [
+      "create/read/update/archive/restore",
+      "idempotency and stale revision",
+      "SKU uniqueness and field validation",
+      "audit authorship and direct writes denied",
+      "member read only; metadata not privilege",
+      "foreign organization/media and anonymous denied",
+      "confirmed account required",
+      "member reads only currently linked organization images"
+    ]
+  },
+  "initialRounds": [
+    {
+      "stats": {
+        "startTime": "2026-11-19T17:29:14.606Z",
+        "duration": 30023.831,
+        "expected": 0,
+        "skipped": 14,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "reason": "Simulação não expunha Content-Range ao navegador; contagem ficava indisponível, corrigido no mock."
+    },
+    {
+      "stats": {
+        "startTime": "2026-11-19T17:36:23.432Z",
+        "duration": 29482.989999999998,
+        "expected": 0,
+        "skipped": 16,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "reason": "Rótulos de textarea ao retornar de etapa e seletores de alerta incluindo anunciador Next; rótulos e escopo corrigidos."
+    },
+    {
+      "stats": {
+        "startTime": "2026-11-19T17:43:09.568Z",
+        "duration": 56396.729,
+        "expected": 1,
+        "skipped": 14,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "reason": "Ausência de marco main na página impedia seletores de alertas; fonte corrigida, revalidação pendente."
+    }
+  ],
+  "readOnlyLocal": {
+    "origin": "http://127.0.0.1:3002",
+    "results": [
+      {
+        "width": 390,
+        "businessWrites": 0,
+        "pageErrors": 0,
+        "threeStagesAndCancel": true
+      },
+      {
+        "width": 1440,
+        "businessWrites": 0,
+        "pageErrors": 0,
+        "threeStagesAndCancel": true
+      }
+    ]
+  },
+  "limits": [
+    "Gravação HTTP em conta real não executada; escrita no banco exercitada em fixture isolada com rollback",
+    "Publicação comercial, catálogo para creators e revisão administrativa ainda não implementados",
+    "Capturas autenticadas mantidas locais"
+  ],
+  "finalValidation": {
+    "status": "private_catalog_interface_passed",
+    "build": "approved before administrative review changes",
+    "limits": "Catálogo privado aprovado nos 18 testes dirigidos; revisão administrativa nova ainda não validada/aplicada; frontend não publicado."
+  },
+  "interfaceRounds": [
+    {
+      "stats": {
+        "startTime": "2026-11-19T21:07:20.199Z",
+        "duration": 158032.799,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "reason": "16 aprovados, 2 falhas: initScript reinseria sessão fictícia no reload do teste de saída."
+    },
+    {
+      "stats": {
+        "startTime": "2026-11-19T21:12:37.693Z",
+        "duration": 93297.97499999999,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reason": "18/18 aprovados; preparação respeita saída. Cobertura com mock do catálogo privado, anterior à nova interface administrativa."
+    }
+  ]
+}

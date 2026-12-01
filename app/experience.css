@@ -45,3 +45,50 @@ button.ux-action-card{text-align:left;cursor:pointer}
 .shop-layout-options .mini-square_posts i{height:44px;width:44px;align-self:center;justify-self:center}
 .shop-layout-options .mini-vertical_posts i{height:100%;width:38px;justify-self:center}
 .shop-layout-options .mini-horizontal_posts i{height:24px;width:100%;align-self:center}
+
+/* Public storefront mobile composition, aligned with supplied reference. */
+@media(max-width:768px){
+ .own-shop{background:#fff;color:#202020}
+ .own-shop-profile{padding:40px 20px 32px;gap:14px;text-align:center;background:#fff;border:0;border-radius:0;box-shadow:none}
+ .own-shop-profile .shop-avatar{width:120px;height:120px;margin:0 auto 8px;border-radius:50%;overflow:hidden}
+ .own-shop-profile>.serif{font-size:18px;font-style:italic;margin:0}
+ .own-shop-profile h1{font-size:clamp(32px,8vw,44px);line-height:1.1;font-weight:400;letter-spacing:-.035em;overflow-wrap:anywhere;margin:0}
+ .own-shop-profile .own-shop-bio{font-size:15px;line-height:1.5;color:#808080;max-width:320px;margin:0 auto;white-space:pre-wrap}
+ .own-shop-profile>.dark-button,.own-shop-profile .ux-share>button{min-height:44px;margin:8px auto 0;padding:12px 24px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:12px;letter-spacing:.08em}
+ .own-shop-profile .ux-share{display:grid;justify-items:center}
+ .own-shop-profile .shop-socials{margin-top:10px;gap:20px;justify-content:center}
+ .own-shop-content{padding:0;gap:0;min-width:0}
+ .own-shop-content>.shop-sections-nav{position:sticky;top:0;z-index:3;flex-wrap:nowrap;overflow-x:auto;background:#fff;gap:12px;padding:14px 16px;border-block:1px solid #eee;scrollbar-width:none}
+ .own-shop-content>.shop-sections-nav button{flex:none;font-family:var(--font-serif,Georgia,serif);font-size:18px;font-weight:400;padding:8px 15px;white-space:nowrap;border:1px solid transparent;border-radius:999px}
+ .own-shop-content>.shop-sections-nav button[aria-pressed=true]{border-color:#999}
+ .own-shop .shop-collection-cards{display:flex;overflow-x:auto;gap:0;padding:0;border-bottom:1px solid #eee;scrollbar-width:none}
+ .own-shop .shop-collection-cards>button{flex:0 0 auto;max-width:75%;padding:18px 16px;background:#fafafa;border:0;border-radius:0;box-shadow:none;text-align:left}
+ .own-shop .shop-collection-cards strong{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+ .own-shop .shop-collection-cards small{display:none}
+ .own-shop .catalog-top{padding:16px;margin:0}
+ .own-shop .catalog-controls{padding:0 16px 16px;gap:12px}
+ .own-shop .catalog-controls .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+ .own-shop .catalog-controls .tabs button{flex:none}
+ .own-shop .result-count{padding:0 16px 10px;margin:0}
+ .own-shop .product-grid.shop-products-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #eee}
+ .own-shop .product-grid.shop-products-layout>article{grid-column:auto;border:1px solid #eee;border-top:0;min-width:0;border-radius:0;background:#fff;box-shadow:none;overflow:hidden}
+ .own-shop .product-image{border-radius:0;background:#fff;aspect-ratio:2/3;margin:0}
+ .own-shop .product-image>a,.own-shop .product-image .shop-image,.own-shop .product-image .product-photo{width:100%;height:100%;aspect-ratio:auto}
+ .own-shop .product-image img{object-fit:contain;width:100%;height:100%}
+ .own-shop .product-meta{padding:12px;min-height:100px;display:grid;gap:7px;align-content:start}
+ .own-shop .product-meta>span{font-size:11px;line-height:1.3}
+ .own-shop .product-meta h3{font-family:inherit;font-size:15px;line-height:1.3;font-weight:600;margin:0}
+ .own-shop .product-meta p{font-size:14px;color:#999;margin:0}
+ .own-shop .favorite{width:36px;height:36px;right:10px;bottom:10px;top:auto;background:transparent;color:#8a8a8a;box-shadow:none}
+ .own-shop .shop-posts-section{padding:24px 16px}
+}
+@media(max-width:768px){
+ body:has(main>.own-shop)>.site-header{background:#202020;color:white;min-height:76px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;border:0;position:relative}
+ body:has(main>.own-shop)>.site-header .logo{color:white;font-size:32px}
+ body:has(main>.own-shop)>.site-header .home-desktop-nav,body:has(main>.own-shop)>.site-header .login-link{display:none}
+ body:has(main>.own-shop)>.site-header .home-nav-actions{display:flex;align-items:center;gap:12px}
+ body:has(main>.own-shop)>.site-header .header-cta{color:white;border:1px solid white;border-radius:4px;padding:9px 12px;font-size:11px;white-space:nowrap}
+ body:has(main>.own-shop)>.site-header .nav-icon{color:white;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;font-size:24px}
+ body:has(main>.own-shop)>.site-header .nav-icon[aria-label='Abrir busca']{background:#555;border-radius:50%}
+}
+

@@ -1,5 +1,7 @@
 'use client';
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
+import {getBrowserClient} from '../lib/supabase-browser';
+import {useAccountProfile} from './useAccountProfile';
 import {publicShop,shopMoney,httpsUrl,type PublicShopDocument,type ShopItem} from '../lib/creator-shop';
 import {SignedShopImage} from './ShopImageUpload';
 import ProfileAvatarPlaceholder from './ProfileAvatarPlaceholder';
@@ -12,6 +14,9 @@ export default function CreatorShopView({document:source,media={},privatePreview
  const doc=publicShop({...displayShop(source),avatar_path:source.avatar_path});
  const [section,setSection]=useState(doc.sections[0]?.id??'all'),[openedCollection,setOpenedCollection]=useState<string|null>(null),[query,setQuery]=useState(''),[category,setCategory]=useState('Todos'),[sort,setSort]=useState('recentes');
  const favorites=useFavorites();
+ const account=useAccountProfile(),[ownerId,setOwnerId]=useState<string|null>(null);
+ useEffect(()=>{let active=true;setOwnerId(null);if(!slug||privatePreview||!account.userId)return;const userId=account.userId;const db=getBrowserClient();if(!db)return;void(async()=>{const result=await db.from('creator_shops').select('id').eq('owner_user_id',userId).eq('slug',slug).maybeSingle();const identity=await db.auth.getUser();if(active&&!result.error&&!identity.error&&identity.data.user?.id===userId&&result.data)setOwnerId(userId);})();return()=>{active=false;};},[slug,privatePreview,account.userId]);
+ const isOwner=!!account.userId&&ownerId===account.userId;
  const normalize=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
  const collections=doc.collections,current=collections.find(x=>x.id===openedCollection),activeSection=doc.sections.find(x=>x.id===section);
  const sectionCollections=collections.filter(x=>x.section_id===section);
@@ -24,8 +29,8 @@ export default function CreatorShopView({document:source,media={},privatePreview
  function image(path:string|null,alt:string,avatar=false){return privatePreview?<SignedShopImage path={path} alt={alt} avatar={avatar}/>:<div className={avatar?'shop-avatar':'shop-image'} aria-label={avatar&&!path?'Foto de perfil não adicionada':undefined} role={avatar&&!path?'img':undefined}>{path&&media[path]?<img src={media[path]} alt={alt}/>:avatar?<ProfileAvatarPlaceholder/>:<span>Imagem indisponível</span>}</div>;}
  function product(item:ShopItem){const href=item.source_slug?`/produto/${item.source_slug}`:httpsUrl(item.url)?item.url:undefined;return <article className="product-card" key={item.id}><div className="product-image"><a href={href} aria-label={`Ver ${item.name}`} target={item.source_slug?undefined:'_blank'} rel="noopener noreferrer nofollow ugc">{item.image_path?image(item.image_path,item.name):item.source_slug?<div className="product-photo"><img src={`/products/${item.source_slug}.webp`} alt={item.name}/></div>:image(item.image_path,item.name)}</a>{item.source_slug&&<button className="favorite" aria-pressed={favorites.saved.includes(item.source_slug)} aria-label={`${favorites.saved.includes(item.source_slug)?'Remover':'Salvar'} ${item.name}`} disabled={favorites.busy} onClick={()=>void favorites.toggle(item.source_slug!)}>{favorites.saved.includes(item.source_slug)?'♥':'♡'}</button>}</div><div className="product-meta"><span>{item.brand}{item.category?` · ${item.category}`:''}</span><a href={href} target={item.source_slug?undefined:'_blank'} rel="noopener noreferrer nofollow ugc"><h3>{item.name}</h3></a><p>{shopMoney(item.price_cents)}</p>{item.is_affiliate&&<small>Link de afiliado</small>}</div></article>;}
  return <div className="own-shop">
-  <header className="own-shop-profile">{image(doc.avatar_path??null,`Foto de ${doc.name}`,true)}<p className="serif">Curadoria de</p><h1>{doc.name||'Sua loja'}</h1>{doc.bio&&<p className="own-shop-bio">{doc.bio}</p>}<a className="dark-button" href="#escolhas">Explore minhas escolhas ↓</a>
-   <nav className="shop-socials" aria-label="Redes sociais da creator">{doc.social_links.filter(link=>httpsUrl(link.url)).map((link,index)=><a key={index} href={link.url} target="_blank" rel="noopener noreferrer nofollow ugc" title={link.label} aria-label={`${link.label} de ${doc.name} (abre em nova aba)`}><SocialIcon label={link.label} url={link.url}/></a>)}</nav>{slug&&!privatePreview&&<ShareShop slug={slug}/>}
+  <header className="own-shop-profile">{image(doc.avatar_path??null,`Foto de ${doc.name}`,true)}<p className="serif">Curadoria de</p><h1>{doc.name||'Sua loja'}</h1>{doc.bio&&<p className="own-shop-bio">{doc.bio}</p>}{isOwner&&slug?<ShareShop slug={slug} copyOnly/>:<a className="dark-button" href="#escolhas">Explore minhas escolhas ↓</a>}
+   <nav className="shop-socials" aria-label="Redes sociais da creator">{doc.social_links.filter(link=>httpsUrl(link.url)).map((link,index)=><a key={index} href={link.url} target="_blank" rel="noopener noreferrer nofollow ugc" title={link.label} aria-label={`${link.label} de ${doc.name} (abre em nova aba)`}><SocialIcon label={link.label} url={link.url}/></a>)}</nav>
   </header>
   <div id="escolhas" className="own-shop-content"><nav className="shop-sections-nav" aria-label="Seções da loja">{doc.sections.map(value=><button key={value.id} aria-pressed={section===value.id} onClick={()=>{setSection(value.id);setOpenedCollection(null);setCategory('Todos');}}>{value.title}</button>)}<button aria-pressed={section==='all'} onClick={()=>{setSection('all');setOpenedCollection(null);setCategory('Todos');}}>Todas as escolhas</button><button aria-pressed={section==='posts'} onClick={()=>{setSection('posts');setOpenedCollection(null);setCategory('Todos');}}>Posts</button></nav>
    {current?<button className="text-link" onClick={()=>{setOpenedCollection(null);setCategory('Todos');}}>← Voltar para {activeSection?.title??'coleções'}</button>:section!=='posts'&&<div className="shop-collection-cards" aria-label="Coleções desta seção">{(section==='all'?collections:sectionCollections).map(value=><button key={value.id} onClick={()=>{setOpenedCollection(value.id);setCategory('Todos');}}><strong>{value.title}</strong><span>{value.item_ids.length} produtos</span>{value.description&&<small>{value.description}</small>}</button>)}</div>}
@@ -38,3 +43,4 @@ export default function CreatorShopView({document:source,media={},privatePreview
   </div>
  </div>;
 }
+

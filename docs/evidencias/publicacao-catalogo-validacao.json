@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30",
+  "task": "MVP-003B",
+  "status": "published_awaiting_live_administrator_acceptance",
+  "codeCommit": "027f37afe2ca9daad3f6d9c43466c3de7c08d942",
+  "build": "passed",
+  "check": "passed: documentation, two verifier tests, TypeScript",
+  "browserContracts": {
+    "selection": "brand-products catalog-reviews creator-shop / BP-|CR-|CP-|SHOP-03|SHOP-19",
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "duration": "2.5 minutes",
+    "viewports": ["Chrome 1440x1000", "Chrome 390x844"],
+    "mocked": true,
+    "previousFailure": "CP-02 accessible field name after publication error; explicit aria-label fixed and complete round repeated"
+  },
+  "database": {
+    "migration": "20261201011323_shop_brand_catalog",
+    "fixture": "supabase/tests/shop-brand-catalog.sql",
+    "result": "shop_brand_catalog_passed",
+    "rolledBack": true,
+    "coverage": [
+      "current approved version and valid destination required",
+      "administrative authorization, organization isolation, immutable retry receipt",
+      "creator shop canonical fields normalized against forged payload",
+      "published shop contains canonical product",
+      "withdrawal removes public offer and prevents new media authorization",
+      "suspension and archive withdraw projection",
+      "new approved version does not revive old shop offer"
+    ],
+    "publicProductsAfterFixture": 0
+  },
+  "deployment": {
+    "providerStatus": "Vercel success via GitHub commit status",
+    "origin": "https://www.shopdiderot.com",
+    "http200": ["/admin", "/painel/marca/produtos", "/painel/criador/loja", "/loja/clara-demonstracao"],
+    "adminMainHeading": "Revisão do catálogo"
+  },
+  "pending": [
+    "live authorized administrator publication, creator selection/publication, anonymous read and administrative withdrawal"
+  ],
+  "limits": [
+    "Computer Use stopped because it could not confidently identify the native Chrome URL",
+    "mock contracts, rolled-back SQL and HTTP reads do not replace live write acceptance",
+    "previously issued media signed URLs may remain valid for up to 15 minutes",
+    "no physical Safari test, real business mutations or production financial services"
+  ]
+}

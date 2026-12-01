@@ -8,7 +8,7 @@ const groups=[
  {label:'Para marcas',items:[['Painel da marca','Sua organização e seus dados','/painel/marca'],['Marcas do catálogo','Explore produtos por marca','/#marcas'],['Conheça a curadoria','Moda, beleza e casa','/#curadoria'],['Como funciona','O que está disponível hoje','/#como-funciona']]},
 ];
 export default function SiteHeader(){
- const home=usePathname()==='/',router=useRouter();
+ const pathname=usePathname(),home=pathname==='/',storefront=pathname.startsWith('/loja/'),router=useRouter();
  const [open,setOpen]=useState<number|null>(null),[mobile,setMobile]=useState(false),[search,setSearch]=useState(false),[query,setQuery]=useState(''),[scrolled,setScrolled]=useState(false);
  const menuButton=useRef<HTMLButtonElement>(null),closeButton=useRef<HTMLButtonElement>(null),searchInput=useRef<HTMLInputElement>(null);
  const closeMenu=()=>{setMobile(false);menuButton.current?.focus();};
@@ -23,7 +23,7 @@ export default function SiteHeader(){
  }
  return <header className={`site-header${home?' home-nav':''}${home&&scrolled?' is-scrolled':''}`} onMouseLeave={()=>setOpen(null)} onKeyDown={e=>{if(e.key==='Escape'){setOpen(null);setSearch(false);}}}>
   <Link className="logo" href="/">diderot</Link>
-  {home?<><nav className="home-desktop-nav" aria-label="Navegação principal">{groups.map((group,index)=><button key={group.label} aria-expanded={open===index} aria-controls={open===index?'home-mega-menu':undefined} onMouseEnter={()=>setOpen(index)} onClick={()=>setOpen(index)}>{group.label} <span aria-hidden="true">⌄</span></button>)}</nav>
+  {home||storefront?<><nav className="home-desktop-nav" aria-label="Navegação principal">{groups.map((group,index)=><button key={group.label} aria-expanded={open===index} aria-controls={open===index?'home-mega-menu':undefined} onMouseEnter={()=>setOpen(index)} onClick={()=>setOpen(index)}>{group.label} <span aria-hidden="true">⌄</span></button>)}</nav>
   <div className="home-nav-actions"><Link className="login-link" href="/conta">Entrar</Link><Link className="header-cta" href="/cadastro">Criar conta</Link><button className="nav-icon" aria-label="Abrir busca" aria-expanded={search} onClick={()=>{setSearch(!search);setOpen(null);}}>⌕</button><button className="nav-icon mobile-menu-toggle" ref={menuButton} aria-label="Abrir menu" onClick={()=>setMobile(true)}>☰</button></div>
   {open!==null&&<div className="home-mega-menu" id="home-mega-menu">{groups[open].items.map(([title,description,href])=><Link key={title} href={href} onClick={()=>setOpen(null)}><strong>{title}</strong><span>{description}</span></Link>)}</div>}
   {search&&<form className="home-search-panel" onSubmit={submit}><label htmlFor="home-search">Buscar produtos ou marcas</label><input ref={searchInput} id="home-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} maxLength={120}/><button className="dark-button" type="submit">Buscar</button><button type="button" onClick={()=>setSearch(false)}>Fechar busca</button></form>}
@@ -31,3 +31,4 @@ export default function SiteHeader(){
   </>:<><nav aria-label="Navegação principal"><Link href="/criador">Criadora</Link><Link href="/criador#colecoes">Coleções</Link><Link href="/criador#catalogo">Explorar produtos</Link></nav><Link className="header-cta" href="/conta">Minha conta ↗</Link></>}
  </header>;
 }
+

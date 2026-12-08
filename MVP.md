@@ -29,15 +29,13 @@ Uma linha é uma entrega de negócio, não uma estimativa ou contagem de todas a
 | MVP-011 | Atendimento e moderação | Canal funcional, termos/privacidade aprovados pelos responsáveis, denúncia/retirada e suspensão de conteúdo; trilha de decisão; uso comercial/links identificados |
 | MVP-012 | Homologação e publicação | Jornadas incluídas passam com persistência real, erros, isolamento, computador/celulares; conteúdo inicial autorizado, monitoramento e rollback; versão identificada publicada e conferida no domínio oficial |
 
-## Estado vigente em 30/11/2026
+## Estado vigente em 08/12/2026
 
-MVP-001 e MVP-002: **DONE**, conforme [aceite consolidado](docs/ACEITE-CONTAS-LOJAS.md). MVP-003A concluído; MVP-003B em verificação, com publicação/retirada e vínculo canônico implementados, SQL integrado aprovado com rollback e 40/40 contratos de interface aprovados. A homologação administrativa no domínio permanece necessária. O fechamento dos dois primeiros módulos não encerra os demais nem autoriza considerar o produto inteiro pronto para lançamento.
+MVP-001 e MVP-002 concluídos, conforme [aceite de contas e lojas](docs/ACEITE-CONTAS-LOJAS.md). MVP-003 concluído após homologação de publicação, vínculo e retirada no domínio oficial. [Registro da homologação](docs/REVISAO-CATALOGO.md#08122026--aceite-publicado-de-mvp-003b).
 
-## Sequência histórica e tarefa atual
+## Próxima tarefa
 
-Aproveitar o existente. Encerrar a fatia já aberta de MVP-003 antes de abrir outro desenvolvimento: catálogo privado → envio para revisão → decisão administrativa → releitura/histórico. Publicação/projeção e uso na loja são a fatia seguinte do mesmo módulo, não conclusão implícita. [Plano curto da fatia](docs/SHIP-MODE.md).
-
-Depois, fechar bloqueadores de contas/lojas/favoritos/cliques e seguir campanha → candidatura → contratação → entrega → operação/homologação. Reordenar apenas por bloqueador demonstrado e registrar o motivo, sem adicionar escopo.
+MVP-004, Lista de desejos. Validar favoritos de itens próprios de creator, continuidade entre visitante e conta sem duplicação, persistência, isolamento por usuário e estado dos itens retirados. Em seguida, MVP-005 e as demais entregas na ordem do contrato.
 
 ## Fora da 0.1
 

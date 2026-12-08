@@ -1,4 +1,4 @@
-Estado vigente em 30/11/2026: MVP-001 e MVP-002 DONE. MVP-003B em verificação: código, build, 40/40 contratos de interface e SQL integrado aprovados; frontend publicado em 027f37a (Vercel success); homologação administrativa no domínio ainda pendente. Aceite consolidado de contas/lojas: [docs/ACEITE-CONTAS-LOJAS.md](docs/ACEITE-CONTAS-LOJAS.md). As auditorias e pendências abaixo são históricas; o fechamento ao final registra a evidência atual.
+Estado vigente em 08/12/2026: MVP-001, MVP-002 e MVP-003 concluídos. A homologação do catálogo no domínio oficial está registrada ao final. A próxima tarefa do [contrato](MVP.md) é MVP-004, Lista de desejos. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -11,7 +11,7 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | Entregas | Estado no contrato 0.1 | Evidência/limite |
 |---|---|---|
 | MVP-001, MVP-002 | Parciais | Auth, perfis, loja, mídia e publicação existem; confirmação/recuperação real e homologação móvel integral ainda pendentes |
-| MVP-003 | Parcial, fatia ativa | Catálogo privado: SQL revertido aprovado, build aprovado e 18/18 testes dirigidos com mock; revisão administrativa com migrações aplicadas e SQL revertido aprovado; 32/32 testes de navegador aprovados; homologação autenticada real ainda pendente |
+| MVP-003 | Concluído | Revisão e publicação administrativas, seleção pelo creator e retirada refletida na vitrine sem sessão, homologadas no domínio oficial em 08/12. |
 | MVP-004 | Parcial | Favoritos do catálogo legado existem; itens próprios de creator e continuidade visitante → conta faltam |
 | MVP-006 | Parcial | Briefing/rascunhos privados; feed fictício não comprova campanha real publicada |
 | MVP-005, MVP-007 a MVP-012 | Pendentes no aceite mínimo | Cliques registrados, candidatura, contrato, entrega, operação manual, atendimento/moderação e homologação integrada ainda não completam o contrato |
@@ -134,3 +134,13 @@ Verificação atual: build aprovado após correção do rótulo acessível do mo
 Homologação administrativa de publicação → seleção pelo creator → leitura anônima → retirada ainda pendente. Usuária disponibilizou a sessão; o controle do Chrome foi interrompido ao não conseguir identificar com segurança o endereço da janela. Não solicitar senha nem tratar essa falha de controle como falha funcional da aplicação. Não marcar MVP-003 DONE nem avançar para campanhas sem fechar a prova restante. Nenhum produto real ou financeiro alterado.
 
 30/11 — Publicado no GitHub/Vercel: commit de código 027f37afe2ca9daad3f6d9c43466c3de7c08d942; status Vercel success. Conferência HTTP no domínio oficial: /admin, /painel/marca/produtos, /painel/criador/loja e /loja/clara-demonstracao retornaram 200. O main de /admin contém Revisão do catálogo e a loja pública mantém seu conteúdo. Os templates de not-found incluídos no payload Next não são evidência de erro da rota; conferência feita no main, não por busca global de texto. Projeção pública contém zero produtos, confirmando que a fixture revertida não deixou oferta publicada. Check completo aprovado (documentação, dois testes do verificador e TypeScript). Resta somente a homologação real de MVP-003B com administrador, creator e visitante; o controle do Chrome foi encerrado nesta rodada por não identificar com segurança a URL da janela. MVP-003 permanece EM VERIFICAÇÃO, sem alegação de DONE.
+
+## 08/12/2026 — Aceite publicado de MVP-003B
+
+**MVP-003 concluído.** No domínio oficial, a marca de demonstração cadastrou um produto fictício com imagem, enviou o item e conferiu seu retorno na fila. O administrador aprovou a versão e verificou o bloqueio de um destino reservado. A marca mudou o destino para uma página demonstrativa da Diderot, reenviou a versão e o administrador confirmou aprovação e publicação.
+
+Na conta demonstrativa da creator, o item apareceu em Produtos aprovados das marcas. O formulário manteve os campos canônicos. A creator salvou o item e publicou a loja. Após sair da conta, a vitrine exibiu o item em Todas as escolhas. O administrador retirou a oferta com motivo registrado. A mesma vitrine, recarregada sem sessão, deixou de exibir o item fictício e continuou a mostrar Bolsa Oliva, sem republicação intermediária.
+
+A referência fictícia foi removida do rascunho da creator, a loja foi republicada sem o item e o produto de teste foi arquivado na marca com histórico preservado. O teste usou a interface publicada em navegadores no desktop, sessão administrativa autorizada e as contas demonstrativas de marca e creator. A cobertura automatizada e SQL é a da rodada anterior. Nenhuma venda ou pagamento foi realizado.
+
+Próxima tarefa do contrato: **MVP-004 — Lista de desejos**, com favoritos de itens próprios de creator, continuidade entre visitante e conta sem duplicação, persistência e tratamento de itens retirados.

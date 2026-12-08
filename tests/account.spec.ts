@@ -18,6 +18,10 @@ test('AUTH-02 contrato simulado: login, favorito, reload, remoção e logout', a
   const exp=Math.floor(Date.now()/1000)+3600;
   const token=[{alg:'HS256',typ:'JWT'},{sub:id,role:'authenticated',aud:'authenticated',exp},'test-only'].map(part=>Buffer.from(typeof part==='string'?part:JSON.stringify(part)).toString('base64url')).join('.');
   let favorites: {product_slug:string}[]=[];
+  const shopKey = 'shop:clara-demonstracao:12345678-1234-4123-8123-123456789012';
+  const shopItem = {shop_slug:'clara-demonstracao', item_id:shopKey.split(':')[2], name:'Produto fictício de creator', brand:'Marca fictícia', price_cents:1000};
+  let shopFavorites: Array<typeof shopItem | (Omit<typeof shopItem, 'name' | 'brand' | 'price_cents'> & {name: null; brand: null; price_cents: null})> = [];
+  let failImport = true;
   let failWrite=false;
   await page.route('https://*.supabase.co/**',async route=>{
     const url=route.request().url();
@@ -26,6 +30,18 @@ test('AUTH-02 contrato simulado: login, favorito, reload, remoção e logout', a
     if(url.includes('/auth/v1/logout')) {expect(new URL(url).searchParams.get('scope')).toBe('local');return route.fulfill({status:204});}
     if(url.includes('/rest/v1/account_profiles'))return route.fulfill({json:{user_id:id,account_type:'shopper',display_name:'Teste',city:'',interests:[],onboarding_completed:true}});
     if(url.includes('/rest/v1/profile_photos'))return route.fulfill({json:null});
+    if(url.includes('/rest/v1/rpc/get_creator_shop_favorites')) return route.fulfill({json:shopFavorites});
+    if(url.includes('/rest/v1/rpc/import_guest_favorites')) {
+      if(failImport) return route.fulfill({status:503,json:{message:'Temporary import outage'}});
+      expect(route.request().postDataJSON()).toEqual({p_user_id:id,p_keys:['bolsa-areia',shopKey]});
+      favorites=[{product_slug:'bolsa-areia'}];
+      shopFavorites=[shopItem];
+      return route.fulfill({json:2});
+    }
+    if(url.includes('/rest/v1/creator_shop_favorites')&&route.request().method()==='DELETE') {
+      shopFavorites=[];
+      return route.fulfill({status:204});
+    }
     if(url.includes('/rest/v1/favorites')) {
       const method=route.request().method();
       if(method==='GET') return route.fulfill({json:favorites});
@@ -68,6 +84,30 @@ test('AUTH-02 contrato simulado: login, favorito, reload, remoção e logout', a
   await expect(page.getByRole('button',{name:'Remover Bolsa Areia',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Salvar Bolsa Oliva',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('diderot:guest-favorites:v1')!))).toEqual({version:1,slugs:['bolsa-areia']});
+
+  await page.evaluate(key=>localStorage.setItem('diderot:guest-favorites:v1',JSON.stringify({version:1,slugs:['bolsa-areia',key]})),shopKey);
+  await page.goto('/conta');
+  await page.getByLabel('E-mail',{exact:true}).fill('teste@example.invalid');
+  await page.getByLabel('Senha',{exact:true}).fill('test-only-password');
+  await page.getByRole('button',{name:'Entrar',exact:true}).click();
+  await expect(page).toHaveURL(/painel\/shopper$/);
+  const importButton=page.getByRole('button',{name:'Importar favoritos deste navegador'});
+  await importButton.click();
+  await expect(page.getByRole('main').getByRole('alert')).toContainText('Não foi possível concluir a importação');
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('diderot:guest-favorites:v1')!).slugs)).toEqual(['bolsa-areia',shopKey]);
+  failImport=false;
+  await importButton.click();
+  await expect(page.getByRole('heading',{name:shopItem.name,exact:true})).toBeVisible();
+  await expect(importButton).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading',{name:shopItem.name,exact:true})).toHaveCount(1);
+  await expect(page.getByRole('heading',{name:'Bolsa Areia',exact:true})).toHaveCount(1);
+
+  shopFavorites=[{...shopItem,name:null,brand:null,price_cents:null}];
+  await page.reload();
+  await expect(page.getByRole('heading',{name:'Produto indisponível',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Remover item indisponível dos favoritos'}).click();
+  await expect(page.getByRole('heading',{name:'Produto indisponível',exact:true})).toHaveCount(0);
 });
 
 

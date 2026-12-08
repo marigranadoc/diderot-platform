@@ -58,3 +58,11 @@ A correção mantém separadas a identidade informada pela notificação e a ide
 Validação final dirigida: 34/34 aprovados, 162,1 s, em `evidencias/favoritos-sessao-final.json`. Inclui o cenário causal ONB-09 e todos os cenários de favoritos/conta/perfil, nos dois tamanhos. O relatório integral anterior permanece 75/80; não foi reclassificado retroativamente. Áreas de marca/admin continuam ausentes.
 
 Estabilidade da correção causal: repetição final ONB-07/ONB-09 com 12/12 aprovados, 56,5 s, em `evidencias/troca-conta-corrigida.json`, sem retry automático. Essa execução é separada da validação de 34 casos e da auditoria integral anterior.
+
+## MVP-004 — Lista de desejos de lojas de creators
+
+Na vitrine publicada, o coração também salva itens próprios do creator. Entradas que apontam para o catálogo legado mantêm o mesmo favorito entre páginas. O navegador guarda as escolhas da visita até a pessoa entrar na conta e usar **Importar favoritos deste navegador** em Meus favoritos (`/painel/shopper#favoritos`). A importação é aditiva, ignora duplicatas e descarta seleções que já não podem ser salvas. As escolhas locais são removidas após confirmação e releitura. A ação explícita permite escolher qual conta recebe uma lista criada em navegador compartilhado.
+
+A migração `20261208235533_creator_shop_wishlist.sql` preserva os favoritos existentes. A nova tabela usa titularidade por usuário no banco. A inserção e a releitura usam a mesma projeção pública da vitrine. Itens já favoritados que saem da vitrine permanecem na lista como **Produto indisponível**, sem oferecer link ou exibir dados retirados. A pessoa pode remover a referência.
+
+No projeto Diderot, a prova SQL com transação revertida confirmou importação repetida, leitura pelo titular, isolamento entre duas contas, recusa de item ausente e remoção de item indisponível. A prova passou novamente após a aplicação da migração. A rodada de aceite no navegador publicado permanece pendente nesta revisão.

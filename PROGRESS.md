@@ -1,4 +1,4 @@
-Estado vigente em 09/12/2026: MVP-001 a MVP-007 concluídos. A próxima etapa é o MVP-008, Contratação mínima. As auditorias anteriores são históricas.
+Estado vigente em 09/12/2026: MVP-001 a MVP-007 concluídos. O MVP-008, Contratação mínima, foi validado no preview e aguarda publicação. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -16,7 +16,8 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-006 | Concluído | Publicação, descoberta e transições homologadas no preview. Deploy aprovado e rotas conferidas no domínio oficial. |
 | MVP-005 | Concluído | Redirecionamento e evento com atribuição confirmados no preview. Deploy aprovado e rota conferida no domínio oficial. |
 | MVP-007 | Concluído | Envio e isolamento validados no banco. Decisões e acompanhamento homologados no preview. Deploy conferido no domínio oficial. |
-| MVP-008 a MVP-012 | Pendentes no aceite mínimo | Contrato, entrega, operação manual de pagamento, atendimento/moderação e homologação integrada. |
+| MVP-008 | Aguarda publicação | Emissão administrativa, aceites das duas partes e histórico conferidos. |
+| MVP-009 a MVP-012 | Pendentes no aceite mínimo | Entrega, operação manual de pagamento, atendimento/moderação e homologação integrada. |
 
 ## Tarefa de configuração encerrada
 
@@ -194,3 +195,15 @@ A Vercel aprovou o preview do código testado. O MVP-007 aguarda autorização p
 ## 09/12/2026 — MVP-007 publicado e conferido
 
 O [PR #6](https://github.com/marigranadoc/diderot-platform/pull/6) foi incorporado no commit `6ba2cf4` e a Vercel aprovou o deploy. No domínio oficial, a conta de creator abriu Minhas candidaturas, a rota de análise bloqueou a sessão sem permissão e a descoberta apresentou campanhas publicadas e demonstrativas. Nenhuma campanha estava aberta. O MVP-008, Contratação mínima, é a próxima etapa.
+
+## 09/12/2026 — MVP-008 validado no preview
+
+A administração abre a contratação a partir de uma candidatura selecionada e disponibiliza condições e remuneração, entregáveis, cronograma e revisões e licença de uso. A creator e o responsável da marca encontram a versão em `/conta/contratacoes` e registram aceites individuais, com identidade e data. Alterações geram nova versão com novos aceites. Versões anteriores e os aceites já registrados ficam disponíveis no histórico. A autorização da marca considera o responsável atual. Se ele mudar, a operação exige uma nova versão e limita o responsável anterior a consultar as versões em que foi identificado.
+
+A migração `20261209135519_campaign_agreements` foi aplicada. O [teste SQL](supabase/tests/campaign-agreements.sql) passou com rollback antes e depois. O teste cobriu candidatura não selecionada, isolamento, obrigação de informar licença, aceites das duas partes, idempotência, bloqueio de versão desatualizada e mudança de responsável.
+
+No preview do [PR #7](https://github.com/marigranadoc/diderot-platform/pull/7), contas demonstrativas de creator e marca registraram aceites fictícios independentes na versão 1. O banco confirmou a identidade e a data dos dois registros. Uma versão de teste mais recente ficou pendente para ambas. A tela da marca foi conferida em 390 px e o perfil de creator teve o acesso administrativo bloqueado.
+
+A administração abriu o formulário pela candidatura selecionada, alterou a licença fictícia e disponibilizou a versão 3. A releitura confirmou a nova versão com dois aceites pendentes e a versão 1 com os dois aceites preservados. O banco confirmou a remoção da campanha, da candidatura, da contratação, das versões e dos aceites de teste.
+
+O MVP-008 aguarda publicação. A próxima etapa do contrato é o MVP-009, Entrega e revisão.

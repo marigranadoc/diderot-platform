@@ -1,5 +1,4 @@
 import type {CampaignKind} from './campaign-briefing';
-import {getBrowserClient} from './supabase-browser';
 
 export type ApplicationState='pending'|'accepted'|'rejected';
 export type ApplicationDecision=Exclude<ApplicationState,'pending'>;
@@ -16,14 +15,6 @@ export type CampaignSelection={
   title:string;brand:string;slots:{modality:CampaignKind;quantity:number;accepted:number}[];
   applications:SelectionApplication[];
 };
-
-export async function verifiedApplicationClient(userId:string){
-  const db=getBrowserClient();
-  if(!db)throw Error();
-  const identity=await db.auth.getUser();
-  if(identity.error||identity.data.user?.id!==userId)throw {code:'42501'};
-  return db;
-}
 
 export function applicationError(error:unknown){
   const code=(error as {code?:string}|null)?.code;

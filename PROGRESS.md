@@ -1,4 +1,4 @@
-Estado vigente em 08/12/2026: MVP-001 a MVP-005 concluídos. A próxima tarefa do [contrato](MVP.md) é MVP-006, Campanha real. As auditorias anteriores são históricas.
+Estado vigente em 09/12/2026: MVP-001 a MVP-006 concluídos. A próxima tarefa do [contrato](MVP.md) é MVP-007, Candidatura e seleção. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -13,7 +13,7 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-001, MVP-002 | Parciais | Auth, perfis, loja, mídia e publicação existem; confirmação/recuperação real e homologação móvel integral ainda pendentes |
 | MVP-003 | Concluído | Revisão e publicação administrativas, seleção pelo creator e retirada refletida na vitrine sem sessão, homologadas no domínio oficial em 08/12. |
 | MVP-004 | Concluído | Importação, isolamento e retirada homologados no preview; deploy aprovado e rota conferida no domínio oficial. |
-| MVP-006 | Em verificação | Fluxo administrativo e descoberta implementados. SQL com rollback passou. Frontend aguarda validação no preview. |
+| MVP-006 | Concluído | Publicação, descoberta e transições homologadas no preview. Deploy aprovado e rotas conferidas no domínio oficial. |
 | MVP-005 | Concluído | Redirecionamento e evento com atribuição confirmados no preview. Deploy aprovado e rota conferida no domínio oficial. |
 | MVP-007 a MVP-012 | Pendentes no aceite mínimo | Candidatura, contrato, entrega, operação manual, atendimento/moderação e homologação integrada permanecem no contrato. |
 
@@ -172,4 +172,10 @@ A rota administrativa `/admin/campanhas` permite a um administrador geral revisa
 
 A descoberta em `/explorar/campanhas` lista oportunidades publicadas com prazo vigente em São Paulo. O link direto preserva os detalhes com estado pausado ou encerrado. Disponibilidade prevista para candidaturas é derivada do banco. O envio de candidatura fica no MVP-007. Briefing geral interno, links privados, estimativas de orçamento e informações da organização ficam fora da versão pública.
 
-A migração `20261209130329_campaign_publication` está aplicada. O teste SQL com dados descartáveis e rollback passou antes e depois da aplicação, incluindo bloqueio de anunciante, revisor de catálogo e visitante no admin, validação de rascunho, congelamento, pausa, retomada, encerramento e vencimento. Pendente validação no preview e publicação do frontend.
+A migração `20261209130329_campaign_publication` está aplicada. O teste SQL com dados descartáveis e rollback passou antes e depois da aplicação, incluindo bloqueio de anunciante, revisor de catálogo e visitante no admin, validação de rascunho, congelamento, pausa, retomada, encerramento e vencimento. A homologação e a publicação estão registradas no aceite abaixo.
+
+## 09/12/2026 — MVP-006 publicado e conferido
+
+No preview do [PR #5](https://github.com/marigranadoc/diderot-platform/pull/5), uma campanha fictícia foi publicada por um administrador geral. A descoberta exibiu a oportunidade com vagas e condições. A pausa ocultou a oportunidade da descoberta, a retomada voltou a listá-la e o encerramento a deixou fechada para candidaturas. Os detalhes exibiram os estados correspondentes. A validação confirmou quatro registros de auditoria com versões, ator e motivos. O briefing manteve o campo privado fora da página pública e o registro de teste foi removido.
+
+A Vercel aprovou o deploy do commit `4d52e9d`. A descoberta no [domínio oficial](https://www.shopdiderot.com/explorar/campanhas) exibiu as seções de campanhas publicadas e demonstrativas. A rota administrativa funcionou e bloqueou a sessão sem permissão geral. Não havia campanha publicada com prazo vigente. O MVP-007, Candidatura e seleção, é a próxima etapa.

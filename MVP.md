@@ -37,9 +37,11 @@ MVP-004 concluído. A lista de desejos foi homologada no preview, publicada e co
 
 MVP-005 concluído. O registro e o redirecionamento foram validados no preview e a rota foi publicada e conferida no domínio oficial. [Registro da loja afiliada](docs/LOJA-AFILIADA.md).
 
+MVP-006 concluído. Publicação, descoberta, pausa, retomada e encerramento foram homologados no preview. A descoberta e a rota administrativa foram conferidas em produção. [Registro de campanhas](docs/CAMPANHAS-RASCUNHOS.md).
+
 ## Próxima tarefa
 
-MVP-006, Campanha real. Publicar uma campanha administrada com marca, vaga, condições, prazos e direitos. A creator precisa descobrir os detalhes, e pausa ou encerramento precisam impedir novas candidaturas.
+MVP-007, Candidatura e seleção. Implementar envio de candidatura e acompanhamento pela creator, análise pelo operador, decisão persistida e controle de duplicatas e vagas.
 
 ## Fora da 0.1
 

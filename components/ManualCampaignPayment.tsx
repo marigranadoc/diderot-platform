@@ -63,7 +63,7 @@ function PaymentWorkspace({applicationId,userId}:{applicationId:string;userId:st
   const operator=view.role==='operator';
   const closed=view.state==='paid'||view.state==='cancelled';
   const disabled=busy||loading;
-  return <section className="brand-catalog">
+  return <section className="grid min-w-0 gap-6">
     <Link className="text-link" href={'/conta/contratacoes/'+applicationId+'/entregas'}>← Voltar à entrega</Link>
     <h2>{view.title}</h2>
     <p>{view.brand} · Entrega {view.delivery_version} · Contratação {view.agreement_version}</p>
@@ -126,12 +126,12 @@ function PaymentForm({view,disabled,submit}:{
     void submit(draft,retry.current.id);
   }
 
-  return <form className="brand-product-form" onSubmit={save} aria-label="Registrar pagamento externo">
+  return <form className="setup-form service-card" onSubmit={save} aria-label="Registrar pagamento externo">
     <h3>{view.version?'Atualizar registro manual':'Registrar pagamento externo'}</h3>
-    <label>Estado<select value={state} onChange={event=>setState(event.target.value as PaymentState)} disabled={disabled}>
+    <label>Estado<select className="w-full min-w-0" value={state} onChange={event=>setState(event.target.value as PaymentState)} disabled={disabled}>
       {available.map(option=><option key={option} value={option}>{paymentStates[option]}</option>)}
     </select></label>
-    <label>Moeda<select value={currency} onChange={event=>setCurrency(event.target.value as PaymentCurrency)} disabled={disabled}>
+    <label>Moeda<select className="w-full min-w-0" value={currency} onChange={event=>setCurrency(event.target.value as PaymentCurrency)} disabled={disabled}>
       {paymentCurrencies.map(option=><option key={option} value={option}>{option}</option>)}
     </select></label>
     <label>Valor<input required value={amount} inputMode="decimal" maxLength={11} placeholder="0,00"
@@ -147,6 +147,6 @@ function PaymentForm({view,disabled,submit}:{
         value={confirmed} onChange={event=>setConfirmed(event.target.value)} disabled={disabled}/></label>
     </>}
     {invalid&&<p role="alert">{invalid}</p>}
-    <button className="dark-button" type="submit" disabled={disabled}>{disabled?'Processando…':'Salvar registro manual'}</button>
+    <button className="dark-button justify-self-start" type="submit" disabled={disabled}>{disabled?'Processando…':'Salvar registro manual'}</button>
   </form>;
 }

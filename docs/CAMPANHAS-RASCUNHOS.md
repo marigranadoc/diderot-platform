@@ -149,10 +149,12 @@ O aceite no domínio oficial está registrado abaixo.
 
 O PNG, a pasta de teste e os registros fictícios foram removidos do Supabase. O [PR #8](https://github.com/marigranadoc/diderot-platform/pull/8) foi incorporado no commit `d33b6c5` e a Vercel aprovou o deploy. A rota Entrega e revisão abriu no domínio oficial e mostrou a mensagem de indisponibilidade para uma contratação inexistente. A próxima etapa é o MVP-010, Operação manual de pagamento.
 
-## 09/12/2026 — MVP-010 em verificação
+## 09/12/2026 — MVP-010 homologado no preview
 
 A aprovação da entrega libera a página de pagamento. A operação registra manualmente o pagamento externo em BRL ou USD. Cada atualização guarda valor em centavos, moeda, estado, motivo, responsável e data no histórico. Marca e creator acompanham valor e estado na contratação. A referência do comprovante, a origem e o motivo interno ficam restritos à operação.
 
 Antes de marcar como pago, o responsável confere o comprovante na fonte externa autorizada, compara o valor, a moeda e o destinatário com a contratação, e registra a origem, o identificador privado e a data confirmada. O sistema registra a conferência manual. A movimentação financeira ocorre fora da Diderot. A evidência deste incremento é registrada como referência privada do comprovante.
 
-A migração `20261209220431_manual_campaign_payments` foi aplicada. O [teste SQL](../supabase/tests/manual-campaign-payments.sql) passou com rollback antes e depois. Foram exercitados entrega ainda sem aprovação, ausência de comprovante, data futura, idempotência, gravação desatualizada, consulta sem vínculo, privacidade da evidência e conservação do histórico. O preview está em homologação. O próximo incremento é o MVP-011, Atendimento e moderação.
+A migração `20261209220431_manual_campaign_payments` foi aplicada. O [teste SQL](../supabase/tests/manual-campaign-payments.sql) passou com rollback antes e depois. Foram exercitados entrega ainda sem aprovação, ausência de comprovante, data futura, idempotência, gravação desatualizada, consulta sem vínculo, privacidade da evidência e conservação do histórico.
+
+Na prévia da Vercel, a operação abriu o pagamento de uma entrega fictícia aprovada e registrou R$ 125,50 como pendente, depois como pago com uma referência fictícia. Após recarregar, a operação viu os dois eventos e a referência. A marca viu o valor e os estados sem a referência e sem formulário. A creator também acessou a tela em uma rodada anterior e a privacidade do histórico foi confirmada no teste SQL. O Supabase confirmou a remoção dos dados fictícios e dos dois eventos. A operação usa registros externos, sem movimentação financeira pela Diderot. O próximo incremento do plano é o MVP-011, Atendimento e moderação.

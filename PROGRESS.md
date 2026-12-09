@@ -1,4 +1,4 @@
-Estado vigente em 09/12/2026: MVP-001 a MVP-009 concluídos. A próxima etapa é o MVP-010, Operação manual de pagamento. As auditorias anteriores são históricas.
+Estado vigente em 09/12/2026: MVP-001 a MVP-009 concluídos. O MVP-010, Operação manual de pagamento, está em verificação. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -18,7 +18,8 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-007 | Concluído | Envio e isolamento validados no banco. Decisões e acompanhamento homologados no preview. Deploy conferido no domínio oficial. |
 | MVP-008 | Concluído | Emissão, aceites e histórico homologados no preview. Deploy conferido no domínio oficial. |
 | MVP-009 | Concluído | Envio, download, comentário e aprovação homologados na prévia. Dados fictícios removidos e deploy conferido no domínio oficial. |
-| MVP-010 a MVP-012 | Pendentes no aceite mínimo | Operação manual de pagamento, atendimento/moderação e homologação integrada. |
+| MVP-010 | Em verificação | Registro externo manual e histórico implementados. Teste SQL aprovado. |
+| MVP-011 a MVP-012 | Pendentes no aceite mínimo | Atendimento/moderação e homologação integrada. |
 
 ## Tarefa de configuração encerrada
 
@@ -226,3 +227,11 @@ O aceite no domínio oficial está registrado abaixo.
 ## 09/12/2026 — MVP-009 publicado e conferido
 
 O PNG, a pasta de teste e os registros fictícios foram removidos do Supabase. O [PR #8](https://github.com/marigranadoc/diderot-platform/pull/8) foi incorporado no commit `d33b6c5` e a Vercel aprovou o deploy. A rota Entrega e revisão abriu no domínio oficial e mostrou a mensagem de indisponibilidade para uma contratação inexistente. A próxima etapa é o MVP-010, Operação manual de pagamento.
+
+## 09/12/2026 — MVP-010 em verificação
+
+A aprovação da entrega libera a página de pagamento. A operação registra manualmente o pagamento externo em BRL ou USD. Cada atualização guarda valor em centavos, moeda, estado, motivo, responsável e data no histórico. Marca e creator acompanham valor e estado na contratação. A referência do comprovante, a origem e o motivo interno ficam restritos à operação.
+
+Antes de marcar como pago, o responsável confere o comprovante na fonte externa autorizada, compara o valor, a moeda e o destinatário com a contratação, e registra a origem, o identificador privado e a data confirmada. O sistema registra a conferência manual. A movimentação financeira ocorre fora da Diderot. A evidência deste incremento é registrada como referência privada do comprovante.
+
+A migração `20261209220431_manual_campaign_payments` foi aplicada. O [teste SQL](supabase/tests/manual-campaign-payments.sql) passou com rollback antes e depois. Foram exercitados entrega ainda sem aprovação, ausência de comprovante, data futura, idempotência, gravação desatualizada, consulta sem vínculo, privacidade da evidência e conservação do histórico. O preview está em homologação. O próximo incremento é o MVP-011, Atendimento e moderação.

@@ -72,6 +72,9 @@ function AgreementWorkspace({applicationId,userId,admin}:{applicationId:string;u
   const previousAccepted=view.history.find(item=>item.fully_accepted&&item.version!==view.latest_version);
   return <section className="brand-catalog">
     <h2>{view.title} · {campaignKinds[view.modality]}</h2>
+    {(admin||view.party)&&view.history.some(item=>item.fully_accepted)&&<div className="campaign-actions">
+      <Link className="dark-button" href={'/conta/contratacoes/'+applicationId+'/entregas'}>Abrir entrega e revisão</Link>
+    </div>}
     <dl>
       <dt>Creator</dt><dd>{view.creator_name}</dd>
       <dt>Marca</dt><dd>{view.brand_name}</dd>

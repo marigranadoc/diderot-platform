@@ -748,3 +748,7 @@ No preview do [PR #7](https://github.com/marigranadoc/diderot-platform/pull/7), 
 A administração abriu o formulário pela candidatura selecionada, alterou a licença fictícia e disponibilizou a versão 3. A releitura confirmou a nova versão com dois aceites pendentes e a versão 1 com os dois aceites preservados. O banco confirmou a remoção da campanha, da candidatura, da contratação, das versões e dos aceites de teste.
 
 O MVP-008 aguarda publicação. A próxima etapa do contrato é o MVP-009, Entrega e revisão.
+
+## 09/12/2026 — MVP-008 publicado e conferido
+
+O [PR #7](https://github.com/marigranadoc/diderot-platform/pull/7) foi incorporado no commit `c5cb2a7` e a Vercel aprovou o deploy. No domínio oficial, a conta de creator abriu Minhas contratações e a rota administrativa restringiu o acesso. A emissão, os aceites individuais e o histórico foram homologados com dados fictícios no preview. A próxima etapa é MVP-009, Entrega e revisão.

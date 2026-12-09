@@ -1,4 +1,4 @@
-Estado vigente em 09/12/2026: MVP-001 a MVP-007 concluídos. O MVP-008, Contratação mínima, foi validado no preview e aguarda publicação. As auditorias anteriores são históricas.
+Estado vigente em 09/12/2026: MVP-001 a MVP-008 concluídos. A próxima etapa é MVP-009, Entrega e revisão. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -16,7 +16,7 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-006 | Concluído | Publicação, descoberta e transições homologadas no preview. Deploy aprovado e rotas conferidas no domínio oficial. |
 | MVP-005 | Concluído | Redirecionamento e evento com atribuição confirmados no preview. Deploy aprovado e rota conferida no domínio oficial. |
 | MVP-007 | Concluído | Envio e isolamento validados no banco. Decisões e acompanhamento homologados no preview. Deploy conferido no domínio oficial. |
-| MVP-008 | Aguarda publicação | Emissão administrativa, aceites das duas partes e histórico conferidos. |
+| MVP-008 | Concluído | Emissão, aceites e histórico homologados no preview. Deploy conferido no domínio oficial. |
 | MVP-009 a MVP-012 | Pendentes no aceite mínimo | Entrega, operação manual de pagamento, atendimento/moderação e homologação integrada. |
 
 ## Tarefa de configuração encerrada
@@ -207,3 +207,7 @@ No preview do [PR #7](https://github.com/marigranadoc/diderot-platform/pull/7), 
 A administração abriu o formulário pela candidatura selecionada, alterou a licença fictícia e disponibilizou a versão 3. A releitura confirmou a nova versão com dois aceites pendentes e a versão 1 com os dois aceites preservados. O banco confirmou a remoção da campanha, da candidatura, da contratação, das versões e dos aceites de teste.
 
 O MVP-008 aguarda publicação. A próxima etapa do contrato é o MVP-009, Entrega e revisão.
+
+## 09/12/2026 — MVP-008 publicado e conferido
+
+O [PR #7](https://github.com/marigranadoc/diderot-platform/pull/7) foi incorporado no commit `c5cb2a7` e a Vercel aprovou o deploy. No domínio oficial, a conta de creator abriu Minhas contratações e a rota administrativa restringiu o acesso. A emissão, os aceites individuais e o histórico foram homologados com dados fictícios no preview. A próxima etapa é MVP-009, Entrega e revisão.

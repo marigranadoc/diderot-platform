@@ -11,6 +11,7 @@ import {campaignIdPattern} from '../lib/live-campaigns';
 function requestedDestination(destination:string,confirmation:boolean){
  if(confirmation)return destination;
  const params=new URLSearchParams(window.location.search);
+ if((destination==='/painel/criador'||destination==='/painel/marca')&&params.get('contratacoes')==='1')return '/conta/contratacoes';
  if(destination==='/painel/criador'&&params.get('candidaturas')==='1')return '/conta/candidaturas';
  const campaign=params.get('campanha');
  return destination==='/painel/criador'&&campaign&&campaignIdPattern.test(campaign)

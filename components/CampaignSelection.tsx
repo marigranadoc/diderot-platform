@@ -2,11 +2,12 @@
 
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import Link from 'next/link';
-import {applicationError,applicationLabels,verifiedApplicationClient,
+import {applicationError,applicationLabels,
   type ApplicationDecision,type ApplicationState,type CampaignSelection as Selection,
   type SelectionApplication} from '../lib/campaign-applications';
 import {httpsUrl} from '../lib/creator-shop';
 import {campaignKinds,campaignPageSize} from '../lib/live-campaigns';
+import {verifiedAccountClient} from '../lib/supabase-browser';
 import {useAccountProfile} from './useAccountProfile';
 import CampaignApplicationStatus from './CampaignApplicationStatus';
 
@@ -36,7 +37,7 @@ function SelectionWorkspace({userId,campaignId}:{userId:string;campaignId:string
     setLoading(true);setError('');
     async function load(){
       try{
-        const db=await verifiedApplicationClient(userId);
+        const db=await verifiedAccountClient(userId);
         const response=await db.rpc('read_campaign_selection',{p_id:campaignId,p_state:filter,p_offset:page*campaignPageSize});
         if(response.error)throw response.error;
         if(active)setView(response.data as Selection|null);
@@ -51,7 +52,7 @@ function SelectionWorkspace({userId,campaignId}:{userId:string;campaignId:string
     if(writing.current)return;
     writing.current=true;setBusy(row.id);setError('');setNotice('');
     try{
-      const db=await verifiedApplicationClient(userId);
+      const db=await verifiedAccountClient(userId);
       const response=await db.rpc('decide_campaign_application',{p_application_id:row.id,p_state:state,p_reason:reason});
       if(response.error||response.data!==state)throw response.error??Error();
       if(mounted.current){
@@ -83,6 +84,7 @@ function SelectionWorkspace({userId,campaignId}:{userId:string;campaignId:string
           <CampaignApplicationStatus application={row}/>
           <p style={{whiteSpace:'pre-wrap'}}>{row.introduction}</p>
           {portfolio&&<a href={portfolio} target="_blank" rel="noopener noreferrer">Abrir portfólio em nova aba</a>}
+          {row.state==='accepted'&&<p><Link href={'/admin/contratacoes/'+row.id}>Gerenciar contratação</Link></p>}
           {row.state==='pending'&&<DecisionForm row={row} canSelect={!!slot&&slot.accepted<slot.quantity}
             active={busy===row.id} disabled={busy!==null} decide={decide}/>}
         </article>;

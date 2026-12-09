@@ -8,3 +8,11 @@ export function getBrowserClient() {
   client ??= createClient(url, key);
   return client;
 }
+
+export async function verifiedAccountClient(userId:string){
+  const db=getBrowserClient();
+  if(!db)throw Error();
+  const identity=await db.auth.getUser();
+  if(identity.error||identity.data.user?.id!==userId)throw {code:'42501'};
+  return db;
+}

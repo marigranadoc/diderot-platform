@@ -3,9 +3,10 @@
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import Link from 'next/link';
 import type {CampaignKind} from '../lib/campaign-briefing';
-import {applicationError,verifiedApplicationClient,type MyApplication} from '../lib/campaign-applications';
+import {applicationError,type MyApplication} from '../lib/campaign-applications';
 import {httpsUrl} from '../lib/creator-shop';
 import {campaignKinds,campaignPageSize} from '../lib/live-campaigns';
+import {verifiedAccountClient} from '../lib/supabase-browser';
 import {useAccountProfile} from './useAccountProfile';
 import CampaignApplicationStatus from './CampaignApplicationStatus';
 
@@ -37,7 +38,7 @@ function ApplicationsWorkspace({opportunity,userId,canApply}:{opportunity?:Oppor
     setLoading(true);setError('');
     async function load(){
       try{
-        const db=await verifiedApplicationClient(userId);
+        const db=await verifiedAccountClient(userId);
         const response=await db.rpc('read_my_campaign_applications',{p_id:campaignId,p_offset:page*campaignPageSize});
         if(response.error||!Array.isArray(response.data))throw response.error??Error();
         if(active)setRows(response.data as MyApplication[]);
@@ -52,7 +53,7 @@ function ApplicationsWorkspace({opportunity,userId,canApply}:{opportunity?:Oppor
     if(!opportunity||writing.current)return;
     writing.current=true;setBusy(true);setError('');setNotice('');
     try{
-      const db=await verifiedApplicationClient(userId);
+      const db=await verifiedAccountClient(userId);
       const sent=await db.rpc('submit_campaign_application',{
         p_id:opportunity.id,p_modality:modality,p_intro:introduction,p_portfolio:portfolio,
       });

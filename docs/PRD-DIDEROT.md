@@ -1022,3 +1022,9 @@ A Vercel aprovou o preview do código testado. O MVP-007 aguarda autorização p
 ## 09/12/2026 — MVP-007 publicado e conferido
 
 O [PR #6](https://github.com/marigranadoc/diderot-platform/pull/6) foi incorporado no commit `6ba2cf4` e a Vercel aprovou o deploy. No domínio oficial, a conta de creator abriu Minhas candidaturas, a rota de análise bloqueou a sessão sem permissão e a descoberta apresentou campanhas publicadas e demonstrativas. Nenhuma campanha estava aberta. O MVP-008, Contratação mínima, é a próxima etapa.
+
+## 09/12/2026 — MVP-008 em verificação
+
+A administração abre a contratação a partir de uma candidatura selecionada e disponibiliza condições e remuneração, entregáveis, cronograma e revisões e licença de uso. A creator e o responsável da marca encontram a versão em `/conta/contratacoes` e registram aceites individuais, com identidade e data. Alterações geram nova versão com novos aceites. Versões anteriores e os aceites já registrados ficam disponíveis no histórico. A autorização da marca considera o responsável atual. Se ele mudar, a operação exige uma nova versão e limita o responsável anterior a consultar as versões em que foi identificado.
+
+A migração `20261209135519_campaign_agreements` foi aplicada. O [teste SQL](../supabase/tests/campaign-agreements.sql) passou com rollback antes e depois. O teste cobriu candidatura não selecionada, isolamento, obrigação de informar licença, aceites das duas partes, idempotência, bloqueio de versão desatualizada e mudança de responsável. O preview está em homologação. A próxima etapa do contrato é o MVP-009, Entrega e revisão.

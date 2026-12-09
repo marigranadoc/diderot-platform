@@ -125,7 +125,7 @@ test('CAMP-09 contrato: sete etapas, condições por modalidade e releitura comp
  await page.getByLabel('Remuneração por produção (R$) — UGC',{exact:true}).fill('150,50');await page.getByLabel('Remuneração por publicação (R$) — UGC',{exact:true}).fill('0');await page.getByLabel('Comissão por venda (%) — Influencer',{exact:true}).fill('12,50');
  await page.getByRole('button',{name:'Etapa 7: Revisão/publicação',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Etapa 7 de 7: Revisão/publicação',exact:true})).toBeFocused();
- await expect(page.getByText('Publicação ainda não disponível.',{exact:false})).toBeVisible();await expect(page.getByRole('button',{name:'Publicar',exact:true})).toHaveCount(0);
+ await expect(page.getByText('A administração revisa as condições e decide se publica a oportunidade.',{exact:false})).toBeVisible();await expect(page.getByRole('button',{name:'Publicar',exact:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('salvo e relido');
  const doc=state.requests[0].p_document;expect(doc.briefing?.products).toEqual([{name:'Bolsa fictícia',url:'https://example.invalid/bolsa'}]);
  expect(doc.slots[0].briefing).toMatchObject({requirements:{languages:'Português',min_followers:null},deliverables:{videos:2,posting_required:false,deadline:'2027-01-18'},rights:{organic:true,duration_months:3},compensation:{production_fee_cents:15050,publication_fee_cents:0,commission_basis_points:null}});

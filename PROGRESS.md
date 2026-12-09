@@ -1,4 +1,4 @@
-Estado vigente em 09/12/2026: MVP-001 a MVP-008 concluídos. O MVP-009, Entrega e revisão, está em verificação. As auditorias anteriores são históricas.
+Estado vigente em 09/12/2026: MVP-001 a MVP-008 concluídos. O MVP-009, Entrega e revisão, foi validado no preview e aguarda a limpeza dos dados de teste e a publicação. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -17,7 +17,7 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-005 | Concluído | Redirecionamento e evento com atribuição confirmados no preview. Deploy aprovado e rota conferida no domínio oficial. |
 | MVP-007 | Concluído | Envio e isolamento validados no banco. Decisões e acompanhamento homologados no preview. Deploy conferido no domínio oficial. |
 | MVP-008 | Concluído | Emissão, aceites e histórico homologados no preview. Deploy conferido no domínio oficial. |
-| MVP-009 | Em verificação | Entrega privada e revisão implementadas. Teste SQL aprovado. |
+| MVP-009 | Aguarda publicação | Envio, download privado, comentário e aprovação conferidos na prévia. Limpeza da homologação pendente. |
 | MVP-010 a MVP-012 | Pendentes no aceite mínimo | Operação manual de pagamento, atendimento/moderação e homologação integrada. |
 
 ## Tarefa de configuração encerrada
@@ -213,8 +213,12 @@ O MVP-008 aguarda publicação. A próxima etapa do contrato é o MVP-009, Entre
 
 O [PR #7](https://github.com/marigranadoc/diderot-platform/pull/7) foi incorporado no commit `c5cb2a7` e a Vercel aprovou o deploy. No domínio oficial, a conta de creator abriu Minhas contratações e a rota administrativa restringiu o acesso. A emissão, os aceites individuais e o histórico foram homologados com dados fictícios no preview. A próxima etapa é MVP-009, Entrega e revisão.
 
-## 09/12/2026 — MVP-009 em verificação
+## 09/12/2026 — MVP-009 validado no preview
 
 A entrega fica disponível na contratação com aceite das duas partes. A creator envia um arquivo privado de até 50 MB por versão. Os formatos previstos são MP4, MOV, JPEG, PNG, WebP, PDF e ZIP. O arquivo passa à fila de análise depois que o banco confirma o objeto; um envio interrompido pode continuar com o mesmo arquivo. O responsável atual da marca ou a administração pode baixar, comentar, solicitar ajuste ou aprovar. A revisão adiciona uma versão com seu próprio arquivo, vínculo à contratação aceita, data e histórico.
 
-A migração `20261209150409_campaign_deliveries` configura o bucket privado e as permissões por projeto. O [teste SQL](supabase/tests/campaign-deliveries.sql) passou com rollback antes e depois. Verificou isolamento, metadados simulados de arquivo, envio pendente, confirmação idempotente, comentários, revisão, aprovação e conservação da versão anterior. A homologação da interface e o teste de transferência no preview são as próximas verificações. O próximo incremento do contrato é o MVP-010, Operação manual de pagamento.
+A migração `20261209150409_campaign_deliveries` configura o bucket privado e as permissões por projeto. O [teste SQL](supabase/tests/campaign-deliveries.sql) passou com rollback antes e depois. Verificou isolamento, metadados simulados de arquivo, envio pendente, confirmação idempotente, comentários, revisão, aprovação e conservação da versão anterior.
+
+No preview do [PR #8](https://github.com/marigranadoc/diderot-platform/pull/8), a creator enviou um PNG fictício e a marca baixou o arquivo privado, registrou um comentário e aprovou a versão. A creator releu a aprovação. O banco confirmou o objeto, seus metadados e os dois eventos de revisão. O formulário foi conferido em 390 px. O caminho de ajuste e novo envio foi exercitado no teste SQL com rollback.
+
+A publicação aguarda a remoção do PNG e dos registros fictícios da homologação e a autorização para publicar. O próximo incremento é o MVP-010, Operação manual de pagamento.

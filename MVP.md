@@ -33,9 +33,11 @@ Uma linha é uma entrega de negócio, não uma estimativa ou contagem de todas a
 
 MVP-001 e MVP-002 concluídos, conforme [aceite de contas e lojas](docs/ACEITE-CONTAS-LOJAS.md). MVP-003 concluído após homologação de publicação, vínculo e retirada no domínio oficial. [Registro da homologação](docs/REVISAO-CATALOGO.md#08122026--aceite-publicado-de-mvp-003b).
 
+MVP-004 concluído. A lista de desejos foi homologada no preview, publicada e conferida no domínio oficial. [Registro de favoritos](docs/FAVORITOS.md).
+
 ## Próxima tarefa
 
-MVP-004, Lista de desejos. Validar favoritos de itens próprios de creator, continuidade entre visitante e conta sem duplicação, persistência, isolamento por usuário e estado dos itens retirados. Em seguida, MVP-005 e as demais entregas na ordem do contrato.
+MVP-005, Clique de afiliado. Registrar o clique por item e creator e encaminhar somente para um destino previamente validado. O evento registra um clique, sem inferir venda ou comissão.
 
 ## Fora da 0.1
 

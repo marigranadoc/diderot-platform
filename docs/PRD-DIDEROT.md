@@ -977,4 +977,8 @@ Em 08/12 a homologação publicada confirmou o ciclo completo de publicação, v
 
 ## 08/12/2026 — MVP-004 em verificação
 
-Lista de desejos implementada para itens próprios de creators e catálogo legado. A pessoa transfere suas escolhas locais para a conta em Meus favoritos, com confirmação de gravação e sem duplicatas. Ofertas retiradas ficam indisponíveis e podem ser removidas. Migração `20261208235533_creator_shop_wishlist` aplicada. SQL de isolamento, importação e retirada aprovado com rollback antes e depois da aplicação. O preview validou persistência, importação, isolamento entre sessões, retirada e remoção. A lista ficou acessível em uma rota comum para todos os perfis. Pendente publicação e conferência no domínio oficial.
+Lista de desejos implementada para itens próprios de creators e catálogo legado. A pessoa transfere suas escolhas locais para a conta em Meus favoritos, com confirmação de gravação e sem duplicatas. Ofertas retiradas ficam indisponíveis e podem ser removidas. Migração `20261208235533_creator_shop_wishlist` aplicada. SQL de isolamento, importação e retirada aprovado com rollback antes e depois da aplicação. O preview validou persistência, importação, isolamento entre sessões, retirada e remoção. A lista ficou acessível em uma rota comum para todos os perfis. Publicação e conferência no domínio oficial registradas no aceite abaixo.
+
+## 08/12/2026 — MVP-004 publicado e conferido
+
+O [PR #3](https://github.com/marigranadoc/diderot-platform/pull/3) foi incorporado à main no commit `f73d862`. A Vercel aprovou o deploy. No domínio oficial, a rota [Meus favoritos](https://www.shopdiderot.com/conta/favoritos) abriu em sessão de creator, carregou a lista sem erro e foi acessada pelo atalho da vitrine. A vitrine exibiu seu catálogo normal e o produto fictício permaneceu fora do ar. A jornada de importação, isolamento, retirada e remoção foi homologada no preview. O MVP-005, clique de afiliado, é a próxima etapa do contrato.

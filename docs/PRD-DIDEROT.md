@@ -1008,3 +1008,13 @@ A migração `20261209130329_campaign_publication` está aplicada. O teste SQL c
 No preview do [PR #5](https://github.com/marigranadoc/diderot-platform/pull/5), uma campanha fictícia foi publicada por um administrador geral. A descoberta exibiu a oportunidade com vagas e condições. A pausa ocultou a oportunidade da descoberta, a retomada voltou a listá-la e o encerramento a deixou fechada para candidaturas. Os detalhes exibiram os estados correspondentes. A validação confirmou quatro registros de auditoria com versões, ator e motivos. O briefing manteve o campo privado fora da página pública e o registro de teste foi removido.
 
 A Vercel aprovou o deploy do commit `4d52e9d`. A descoberta no [domínio oficial](https://www.shopdiderot.com/explorar/campanhas) exibiu as seções de campanhas publicadas e demonstrativas. A rota administrativa funcionou e bloqueou a sessão sem permissão geral. Não havia campanha publicada com prazo vigente. O MVP-007, Candidatura e seleção, é a próxima etapa.
+
+## 09/12/2026 — MVP-007 validado no preview
+
+Creators com perfil concluído podem enviar uma apresentação e um link HTTPS de portfólio por modalidade em campanhas abertas. A página `/conta/candidaturas` reúne as candidaturas e mostra a decisão, o motivo e a data. A fila administrativa em `/admin/campanhas/[id]/candidaturas` filtra por status, informa vagas preenchidas e registra a decisão final com motivo e ator.
+
+A migração `20261209133223_campaign_applications` protege as candidaturas e serializa submissões e decisões por campanha, junto às transições de publicação. O [teste SQL](../supabase/tests/campaign-applications.sql) passou com rollback antes e depois da aplicação. Cobriu acesso por perfil, isolamento entre creators, reenvio idempotente, duplicata, validação de portfólio, pausa e encerramento, limite por modalidade e decisões persistidas.
+
+No preview do [PR #6](https://github.com/marigranadoc/diderot-platform/pull/6), a administração selecionou uma candidatura fictícia UGC e registrou a recusa de outra na modalidade Influencer. A fila mostrou os dois estados e a vaga UGC preenchida. Em outra sessão, a creator de demonstração releu os estados, as datas e os motivos em Minhas candidaturas. A campanha permaneceu pausada, sem formulário de envio. A fila foi conferida em tela de 390 px e a sessão sem permissão foi bloqueada. O teste de envio ocorreu no banco, com rollback. As decisões foram confirmadas no banco com ator e data, e o rascunho, a publicação e as candidaturas de teste foram removidos.
+
+A Vercel aprovou o preview do código testado. O MVP-007 aguarda autorização para publicação. O próximo incremento é o MVP-008, Contratação mínima.

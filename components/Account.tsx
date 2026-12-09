@@ -6,6 +6,16 @@ import {getBrowserClient} from '../lib/supabase-browser';
 import {accountDestination,AccountSessionChanged} from '../lib/account-access';
 import {useAccountProfile} from './useAccountProfile';
 import AccountNavigation from './AccountNavigation';
+import {campaignIdPattern} from '../lib/live-campaigns';
+
+function requestedDestination(destination:string,confirmation:boolean){
+ if(confirmation)return destination;
+ const params=new URLSearchParams(window.location.search);
+ if(destination==='/painel/criador'&&params.get('candidaturas')==='1')return '/conta/candidaturas';
+ const campaign=params.get('campanha');
+ return destination==='/painel/criador'&&campaign&&campaignIdPattern.test(campaign)
+  ?'/campanhas/'+campaign+'#candidaturas':destination;
+}
 
 export default function Account({confirmation=false}:{confirmation?:boolean}){
  const router=useRouter(),identity=useAccountProfile();
@@ -28,7 +38,7 @@ export default function Account({confirmation=false}:{confirmation?:boolean}){
  },[confirmation,router]);
  async function openAgain(){
   if(writing.current)return;const client=getBrowserClient();if(!client)return;const token=++generation.current;writing.current=true;setWorking(true);setOpening(true);setMessage('');
-  try{const destination=await accountDestination(client,identity.userId??undefined,confirmation);if(generation.current===token)router.replace(destination);}
+  try{const destination=await accountDestination(client,identity.userId??undefined,confirmation);if(generation.current===token)router.replace(requestedDestination(destination,confirmation));}
   catch{if(generation.current===token){setOpening(false);setRetry(true);setMessage('Não foi possível abrir seu espaço. Tente novamente ou entre na sua conta.');}}
   finally{writing.current=false;if(generation.current===token)setWorking(false);}
  }
@@ -40,7 +50,7 @@ export default function Account({confirmation=false}:{confirmation?:boolean}){
    const result=await client.auth.signInWithPassword({email:email.trim(),password});if(generation.current!==token)return;
    if(result.error||!result.data.user||!result.data.session){if(result.error?.code==='email_not_confirmed')setConfirmationEmail(email.trim());setMessage(result.error?.code==='email_not_confirmed'?'Confirme seu e-mail antes de entrar.':'Não foi possível entrar. Confira seu e-mail e senha ou tente novamente.');return;}
    authenticated=true;setPassword('');setOpening(true);
-   const destination=await accountDestination(client,result.data.user.id,confirmation);if(generation.current===token)router.replace(destination);
+   const destination=await accountDestination(client,result.data.user.id,confirmation);if(generation.current===token)router.replace(requestedDestination(destination,confirmation));
   }catch(error){if(generation.current===token){setOpening(false);setRetry(authenticated&&!(error instanceof AccountSessionChanged));if(error instanceof AccountSessionChanged){identity.reload();setMessage('Sua sessão mudou ou expirou. Entre novamente.');}else setMessage(authenticated?'Você entrou, mas não foi possível abrir seu espaço. Tente novamente.':'Não foi possível conectar. Tente novamente.');}}
   finally{writing.current=false;if(generation.current===token)setWorking(false);}
  }

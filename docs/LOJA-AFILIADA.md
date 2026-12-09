@@ -102,3 +102,9 @@ As áreas de conta e painel têm navegação lateral no desktop e horizontal no 
 ## Enquadramento e compatibilidade — 19/11/2026
 
 Fotos de perfil abrem ajuste com zoom, arraste e posição antes de enviar. Cancelar não faz upload; o vínculo continua confirmado por releitura. Erro de rede preserva os campos e permite reenviar a preparação. Navegadores sem encoder WebP usam PNG/JPEG válidos, mantendo pastas privadas e as restrições de titularidade. Alternâncias de visibilidade, detalhes expansíveis e navegação móvel receberam refinamentos de interação. [Verificação e limites](FOTOS-INTERACOES-MOBILE.md).
+
+## 08/12/2026 — MVP-005 em verificação
+
+A vitrine publicada encaminha recomendações marcadas como afiliadas pela rota `/ir/[loja]/[item]`, nos cartões e nos produtos vinculados a posts. O banco resolve a URL a partir da versão pública e grava a referência do item, da loja e da creator antes do redirecionamento. Itens comuns continuam com seus destinos atuais. As consultas HEAD e pré-carregamentos reconhecidos retornam sem gravação. URLs de navegação ignoram parâmetros de destino enviados na solicitação.
+
+A migração `20261209003207_affiliate_clicks` está aplicada no Supabase da Diderot. Os testes SQL com rollback passaram antes e depois da aplicação. Verificaram destino retornado, atribuição, exclusão de item comum, ausência ou retirada de oferta e bloqueio de leitura ou inserção direta pelos papéis da aplicação. A rota foi testada localmente com resposta do banco simulada. O evento representa um clique bruto, sem dado de identificação do visitante. Pendente homologação do frontend no preview e publicação no domínio oficial.

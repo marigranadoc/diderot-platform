@@ -117,7 +117,10 @@ function CampaignQueue({userId}:{userId:string}){
         <h3>Complete o rascunho para publicar</h3>
         <ul>{detail.errors.map(message=><li key={message}>{message}</li>)}</ul>
       </section>}
-      {detail.state!=='draft'&&<Link href={'/campanhas/'+detail.snapshot.id}>Ver página da campanha</Link>}
+      {detail.state!=='draft'&&<div className="campaign-actions">
+        <Link href={'/campanhas/'+detail.snapshot.id}>Ver página da campanha</Link>
+        <Link href={'/admin/campanhas/'+detail.snapshot.id+'/candidaturas'}>Analisar candidaturas</Link>
+      </div>}
       {actionsByState[detail.state].length>0&&<PublicationActions
         key={detail.snapshot.id+':'+detail.version} actions={actionsByState[detail.state]}
         blocked={busy||detail.errors.length>0} onAction={changeState}/>}

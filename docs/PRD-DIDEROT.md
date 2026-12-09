@@ -987,4 +987,10 @@ O [PR #3](https://github.com/marigranadoc/diderot-platform/pull/3) foi incorpora
 
 A vitrine publicada encaminha recomendações marcadas como afiliadas pela rota `/ir/[loja]/[item]`, nos cartões e nos produtos vinculados a posts. O banco resolve a URL a partir da versão pública e grava a referência do item, da loja e da creator antes do redirecionamento. Itens comuns continuam com seus destinos atuais. As consultas HEAD e pré-carregamentos reconhecidos retornam sem gravação. URLs de navegação ignoram parâmetros de destino enviados na solicitação.
 
-A migração `20261209003207_affiliate_clicks` está aplicada no Supabase da Diderot. Os testes SQL com rollback passaram antes e depois da aplicação. Verificaram destino retornado, atribuição, exclusão de item comum, ausência ou retirada de oferta e bloqueio de leitura ou inserção direta pelos papéis da aplicação. A rota foi testada localmente com resposta do banco simulada. O evento representa um clique bruto, sem dado de identificação do visitante. Pendente homologação do frontend no preview e publicação no domínio oficial.
+A migração `20261209003207_affiliate_clicks` está aplicada no Supabase da Diderot. Os testes SQL com rollback passaram antes e depois da aplicação. Verificaram destino retornado, atribuição, exclusão de item comum, ausência ou retirada de oferta e bloqueio de leitura ou inserção direta pelos papéis da aplicação. A rota foi testada localmente com resposta do banco simulada. O evento representa um clique bruto, sem dado de identificação do visitante. A homologação e a publicação estão registradas no aceite abaixo.
+
+## 08/12/2026 — MVP-005 publicado e conferido
+
+No preview do [PR #4](https://github.com/marigranadoc/diderot-platform/pull/4), um clique em um produto fictício abriu o destino HTTPS salvo e preservou o parâmetro de referência. O Supabase confirmou exatamente um evento, atribuído ao item, à loja e à creator. Após a retirada, o mesmo endereço deixou de redirecionar e a vitrine foi restaurada. O teste de retirada não gerou outro evento.
+
+O PR foi incorporado no commit `df7c5b1`. A Vercel aprovou o deploy e, no domínio oficial, a vitrine carregou com os links comuns preservados. A nova rota respondeu que a recomendação retirada não estava disponível. Próxima etapa do contrato: MVP-006, Campanha real.

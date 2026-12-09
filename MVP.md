@@ -35,9 +35,11 @@ MVP-001 e MVP-002 concluídos, conforme [aceite de contas e lojas](docs/ACEITE-C
 
 MVP-004 concluído. A lista de desejos foi homologada no preview, publicada e conferida no domínio oficial. [Registro de favoritos](docs/FAVORITOS.md).
 
+MVP-005 concluído. O registro e o redirecionamento foram validados no preview e a rota foi publicada e conferida no domínio oficial. [Registro da loja afiliada](docs/LOJA-AFILIADA.md).
+
 ## Próxima tarefa
 
-MVP-005, Clique de afiliado. Registrar o clique por item e creator e encaminhar somente para um destino previamente validado. O evento registra um clique, sem inferir venda ou comissão.
+MVP-006, Campanha real. Publicar uma campanha administrada com marca, vaga, condições, prazos e direitos. A creator precisa descobrir os detalhes, e pausa ou encerramento precisam impedir novas candidaturas.
 
 ## Fora da 0.1
 

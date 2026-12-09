@@ -982,3 +982,9 @@ Lista de desejos implementada para itens próprios de creators e catálogo legad
 ## 08/12/2026 — MVP-004 publicado e conferido
 
 O [PR #3](https://github.com/marigranadoc/diderot-platform/pull/3) foi incorporado à main no commit `f73d862`. A Vercel aprovou o deploy. No domínio oficial, a rota [Meus favoritos](https://www.shopdiderot.com/conta/favoritos) abriu em sessão de creator, carregou a lista sem erro e foi acessada pelo atalho da vitrine. A vitrine exibiu seu catálogo normal e o produto fictício permaneceu fora do ar. A jornada de importação, isolamento, retirada e remoção foi homologada no preview. O MVP-005, clique de afiliado, é a próxima etapa do contrato.
+
+## 08/12/2026 — MVP-005 em verificação
+
+A vitrine publicada encaminha recomendações marcadas como afiliadas pela rota `/ir/[loja]/[item]`, nos cartões e nos produtos vinculados a posts. O banco resolve a URL a partir da versão pública e grava a referência do item, da loja e da creator antes do redirecionamento. Itens comuns continuam com seus destinos atuais. As consultas HEAD e pré-carregamentos reconhecidos retornam sem gravação. URLs de navegação ignoram parâmetros de destino enviados na solicitação.
+
+A migração `20261209003207_affiliate_clicks` está aplicada no Supabase da Diderot. Os testes SQL com rollback passaram antes e depois da aplicação. Verificaram destino retornado, atribuição, exclusão de item comum, ausência ou retirada de oferta e bloqueio de leitura ou inserção direta pelos papéis da aplicação. A rota foi testada localmente com resposta do banco simulada. O evento representa um clique bruto, sem dado de identificação do visitante. Pendente homologação do frontend no preview e publicação no domínio oficial.

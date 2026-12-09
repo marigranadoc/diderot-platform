@@ -47,6 +47,6 @@ export function CampaignReview({title,general,slots,context}:{title:string;gener
   {slots.map(slot=><section className="campaign-slot" key={slot.modality}><h5>{labels[slot.modality]} · {slot.quantity} vagas</h5><p>Estimativa por creator: {slot.budget?`R$ ${slot.budget}`:'Não informada'}.</p>
    {(Object.keys(fields) as Section[]).map(section=><div key={section}><h6>{steps[Object.keys(sections).map(Number).find(key=>sections[key]===section)!]}</h6><dl>{fields[section].filter(field=>!(slot.modality==='ugc'&&['min_followers','demographics','metrics'].includes(field.key))).map(field=>{const value=slot.briefing[section][field.key];return <div className="campaign-review-row" key={field.key}><dt>{field.label}</dt><dd>{field.type==='checkbox'?(value===true?'Previsto':'Não previsto'):value===null||value===''||value===undefined?'Não informado':String(value)}</dd></div>;})}</dl></div>)}
   </section>)}
-  <p className="demo-notice">Publicação ainda não disponível. Catálogo vinculado, revisão de elegibilidade, validação completa para publicação e transições serão concluídos em etapas próprias. Nenhum creator pode se candidatar a este rascunho.</p>
+  <p className="demo-notice">O rascunho fica privado. A administração revisa as condições e decide se publica a oportunidade.</p>
  </div>;
 }

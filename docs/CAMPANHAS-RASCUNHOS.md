@@ -90,3 +90,11 @@ Interface inicial: **16 aprovados/6 falhas em 22 casos**, 247,3 segundos, sem re
 Revalidação final ampliada: **24/24 aprovados**, 112,4 segundos, sem skips/retries: CAMP-01–11 (contratos simulados) e EXP-06 (três identidades Auth reais, leitura sem mutações de negócio), desktop/celular. [Resultado final](evidencias/briefing-interface-final.json), [SQL](evidencias/briefing-banco.json) e [API](evidencias/briefing-api.json). Conferida visualmente a captura móvel de condições em `work/screenshots/celular-briefing-condicoes.png`; desktop também capturado. Build e check aprovados. Auditoria integral não repetida; não somar rodadas para anunciar plataforma concluída.
 
 Frontend atualizado somente na prévia local, reaberta na porta 3002; sem novo commit/push/deploy neste incremento. Migração já aplicada ao Supabase. Os três rascunhos demonstrativos e os demais dados de negócio foram preservados. Próximo bloco e gates de lançamento no [plano do MVP](PLANO-LANCAMENTO-MVP.md).
+
+## 09/12/2026 — MVP-006 em verificação
+
+A rota administrativa `/admin/campanhas` permite a um administrador geral revisar o conteúdo público a partir de um rascunho de marca, publicar, pausar, retomar e encerrar. A publicação valida prazo, modalidade, vagas, entregáveis, direitos e remuneração. Cada ação grava motivo, versão e ator. A versão exibida na campanha é congelada na publicação e não acompanha edições privadas posteriores.
+
+A descoberta em `/explorar/campanhas` lista oportunidades publicadas com prazo vigente em São Paulo. O link direto preserva os detalhes com estado pausado ou encerrado. Disponibilidade prevista para candidaturas é derivada do banco. O envio de candidatura fica no MVP-007. Briefing geral interno, links privados, estimativas de orçamento e informações da organização ficam fora da versão pública.
+
+A migração `20261209130329_campaign_publication` está aplicada. O teste SQL com dados descartáveis e rollback passou antes e depois da aplicação, incluindo bloqueio de anunciante, revisor de catálogo e visitante no admin, validação de rascunho, congelamento, pausa, retomada, encerramento e vencimento. Pendente validação no preview e publicação do frontend.

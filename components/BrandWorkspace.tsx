@@ -132,7 +132,7 @@ export default function BrandWorkspace(){
  
  
  
- <p className="brand-limits">Organizações, vínculos e rascunhos ficam privados. Aprovação comercial, publicação de campanhas e contratação ainda não estão disponíveis.</p>
+ <p className="brand-limits">Organizações, vínculos e rascunhos ficam privados. A administração publica campanhas após revisar o briefing.</p>
  </>}
  <Link className="text-link" href="/conta">Minha conta e saída</Link></section>;
 }

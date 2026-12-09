@@ -779,4 +779,4 @@ Na prévia da Vercel, a operação abriu o pagamento de uma entrega fictícia ap
 
 ## 09/12/2026 — MVP-011 em verificação
 
-O [Atendimento e moderação](ATENDIMENTO-MODERACAO.md) reúne abertura de chamados e denúncias, triagem operacional, resposta para quem fez o relato e histórico privado da decisão. O teste SQL com dados descartáveis passou. A próxima etapa após o aceite do MVP-011 é o MVP-012, Homologação integrada.
+O [Atendimento e moderação](ATENDIMENTO-MODERACAO.md) reúne abertura de chamados e denúncias, triagem operacional, resposta para quem fez o relato e histórico privado da decisão. O teste SQL com dados descartáveis passou antes e depois da migração aplicada. O preview confirmou abertura e releitura do protocolo e bloqueio da fila para conta sem permissão. Falta testar a triagem administrativa no preview. A próxima etapa após o aceite do MVP-011 é o MVP-012, Homologação integrada.

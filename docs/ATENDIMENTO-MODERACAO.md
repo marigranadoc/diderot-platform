@@ -6,4 +6,6 @@
 
 O banco limita a abertura a dez chamados por conta por hora e mantém apenas a abertura original quando o cliente repete a mesma solicitação. O controle de revisão evita gravar uma decisão desatualizada em cima de outra. O atendimento acontece no painel, sem disparo de e-mail nem integração com serviço externo.
 
-O [teste SQL](../supabase/tests/support-and-moderation.sql) passou com dados sintéticos e rollback. Exercitou abertura, limite, persistência, triagem, idempotência, encerramento, restrição por conta e privacidade do histórico. A homologação com as contas demo e administrativa no preview está pendente.
+O [teste SQL](../supabase/tests/support-and-moderation.sql) passou com dados sintéticos e rollback. Exercitou abertura, limite, persistência, triagem, idempotência, encerramento, restrição por conta e privacidade do histórico. A migração `20261209234531_support_and_moderation` está aplicada no Supabase e a suíte SQL passou novamente com rollback.
+
+No preview da Vercel, a creator de demonstração abriu uma denúncia fictícia e consultou o mesmo protocolo após recarregar. O campo de referência é obrigatório para denúncia. O formulário coube em 390 px sem rolagem horizontal. A fila recusou a conta de demonstração. Falta confirmar no navegador a triagem e a resposta pela conta administrativa, a leitura da resposta pela creator e a limpeza do chamado fictício após a validação.

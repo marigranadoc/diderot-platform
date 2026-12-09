@@ -19,7 +19,7 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-008 | Concluído | Emissão, aceites e histórico homologados no preview. Deploy conferido no domínio oficial. |
 | MVP-009 | Concluído | Envio, download, comentário e aprovação homologados na prévia. Dados fictícios removidos e deploy conferido no domínio oficial. |
 | MVP-010 | Homologado no preview | Registro externo manual, histórico e privacidade verificados. Publicação pendente. |
-| MVP-011 | Em verificação | Abertura de chamados e denúncias, triagem e histórico. Teste SQL aprovado. |
+| MVP-011 | Em verificação | Abertura e consulta verificadas no preview. Teste SQL aprovado. Triagem pela interface administrativa pendente. |
 | MVP-012 | Pendente | Homologação integrada. |
 
 ## Tarefa de configuração encerrada

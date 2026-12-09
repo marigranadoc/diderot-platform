@@ -21,6 +21,7 @@ test('AUTH-02 contrato simulado: login, favorito, reload, remoção e logout', a
   const shopKey = 'shop:clara-demonstracao:12345678-1234-4123-8123-123456789012';
   const shopItem = {shop_slug:'clara-demonstracao', item_id:shopKey.split(':')[2], name:'Produto fictício de creator', brand:'Marca fictícia', price_cents:1000};
   let shopFavorites: Array<typeof shopItem | (Omit<typeof shopItem, 'name' | 'brand' | 'price_cents'> & {name: null; brand: null; price_cents: null})> = [];
+  let accountType = 'shopper';
   let failImport = true;
   let failWrite=false;
   await page.route('https://*.supabase.co/**',async route=>{
@@ -28,7 +29,7 @@ test('AUTH-02 contrato simulado: login, favorito, reload, remoção e logout', a
     if(url.includes('/auth/v1/token')) return route.fulfill({json:{access_token:token,refresh_token:'test-refresh',expires_in:3600,expires_at:exp,token_type:'bearer',user}});
     if(url.includes('/auth/v1/user')) return route.fulfill({json:user});
     if(url.includes('/auth/v1/logout')) {expect(new URL(url).searchParams.get('scope')).toBe('local');return route.fulfill({status:204});}
-    if(url.includes('/rest/v1/account_profiles'))return route.fulfill({json:{user_id:id,account_type:'shopper',display_name:'Teste',city:'',interests:[],onboarding_completed:true}});
+    if(url.includes('/rest/v1/account_profiles'))return route.fulfill({json:{user_id:id,account_type:accountType,display_name:'Teste',city:'',interests:[],onboarding_completed:true}});
     if(url.includes('/rest/v1/profile_photos'))return route.fulfill({json:null});
     if(url.includes('/rest/v1/rpc/get_creator_shop_favorites')) return route.fulfill({json:shopFavorites});
     if(url.includes('/rest/v1/rpc/import_guest_favorites')) {
@@ -108,6 +109,14 @@ test('AUTH-02 contrato simulado: login, favorito, reload, remoção e logout', a
   await expect(page.getByRole('heading',{name:'Produto indisponível',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Remover item indisponível dos favoritos'}).click();
   await expect(page.getByRole('heading',{name:'Produto indisponível',exact:true})).toHaveCount(0);
+
+  accountType='creator';
+  await page.goto('/conta');
+  await page.getByRole('main').getByRole('link',{name:'Meus favoritos',exact:true}).click();
+  await expect(page).toHaveURL(/conta\/favoritos$/);
+  await expect(page.getByRole('heading',{name:'Meus favoritos',level:1})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Bolsa Areia',exact:true})).toBeVisible();
+  await expect(page.getByText('Este espaço ainda não está ativo na sua conta')).toHaveCount(0);
 });
 
 

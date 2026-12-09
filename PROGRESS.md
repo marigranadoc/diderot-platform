@@ -1,4 +1,4 @@
-Estado vigente em 09/12/2026: MVP-001 a MVP-006 concluídos. O MVP-007, Candidatura e seleção, foi validado no preview e aguarda publicação. As auditorias anteriores são históricas.
+Estado vigente em 09/12/2026: MVP-001 a MVP-007 concluídos. A próxima etapa é o MVP-008, Contratação mínima. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -15,7 +15,7 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-004 | Concluído | Importação, isolamento e retirada homologados no preview; deploy aprovado e rota conferida no domínio oficial. |
 | MVP-006 | Concluído | Publicação, descoberta e transições homologadas no preview. Deploy aprovado e rotas conferidas no domínio oficial. |
 | MVP-005 | Concluído | Redirecionamento e evento com atribuição confirmados no preview. Deploy aprovado e rota conferida no domínio oficial. |
-| MVP-007 | Aguarda publicação | Banco e preview validados. Falta incorporar o PR e conferir o domínio oficial. |
+| MVP-007 | Concluído | Envio e isolamento validados no banco. Decisões e acompanhamento homologados no preview. Deploy conferido no domínio oficial. |
 | MVP-008 a MVP-012 | Pendentes no aceite mínimo | Contrato, entrega, operação manual de pagamento, atendimento/moderação e homologação integrada. |
 
 ## Tarefa de configuração encerrada
@@ -190,3 +190,7 @@ A migração `20261209133223_campaign_applications` protege as candidaturas e se
 No preview do [PR #6](https://github.com/marigranadoc/diderot-platform/pull/6), a administração selecionou uma candidatura fictícia UGC e registrou a recusa de outra na modalidade Influencer. A fila mostrou os dois estados e a vaga UGC preenchida. Em outra sessão, a creator de demonstração releu os estados, as datas e os motivos em Minhas candidaturas. A campanha permaneceu pausada, sem formulário de envio. A fila foi conferida em tela de 390 px e a sessão sem permissão foi bloqueada. O teste de envio ocorreu no banco, com rollback. As decisões foram confirmadas no banco com ator e data, e o rascunho, a publicação e as candidaturas de teste foram removidos.
 
 A Vercel aprovou o preview do código testado. O MVP-007 aguarda autorização para publicação. O próximo incremento é o MVP-008, Contratação mínima.
+
+## 09/12/2026 — MVP-007 publicado e conferido
+
+O [PR #6](https://github.com/marigranadoc/diderot-platform/pull/6) foi incorporado no commit `6ba2cf4` e a Vercel aprovou o deploy. No domínio oficial, a conta de creator abriu Minhas candidaturas, a rota de análise bloqueou a sessão sem permissão e a descoberta apresentou campanhas publicadas e demonstrativas. Nenhuma campanha estava aberta. O MVP-008, Contratação mínima, é a próxima etapa.

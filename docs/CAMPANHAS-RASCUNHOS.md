@@ -114,3 +114,7 @@ A migração `20261209133223_campaign_applications` protege as candidaturas e se
 No preview do [PR #6](https://github.com/marigranadoc/diderot-platform/pull/6), a administração selecionou uma candidatura fictícia UGC e registrou a recusa de outra na modalidade Influencer. A fila mostrou os dois estados e a vaga UGC preenchida. Em outra sessão, a creator de demonstração releu os estados, as datas e os motivos em Minhas candidaturas. A campanha permaneceu pausada, sem formulário de envio. A fila foi conferida em tela de 390 px e a sessão sem permissão foi bloqueada. O teste de envio ocorreu no banco, com rollback. As decisões foram confirmadas no banco com ator e data, e o rascunho, a publicação e as candidaturas de teste foram removidos.
 
 A Vercel aprovou o preview do código testado. O MVP-007 aguarda autorização para publicação. O próximo incremento é o MVP-008, Contratação mínima.
+
+## 09/12/2026 — MVP-007 publicado e conferido
+
+O [PR #6](https://github.com/marigranadoc/diderot-platform/pull/6) foi incorporado no commit `6ba2cf4` e a Vercel aprovou o deploy. No domínio oficial, a conta de creator abriu Minhas candidaturas, a rota de análise bloqueou a sessão sem permissão e a descoberta apresentou campanhas publicadas e demonstrativas. Nenhuma campanha estava aberta. O MVP-008, Contratação mínima, é a próxima etapa.

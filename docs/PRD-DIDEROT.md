@@ -974,3 +974,7 @@ Homologação administrativa de publicação → seleção pelo creator → leit
 ## 08/12/2026 — Catálogo homologado
 
 Em 08/12 a homologação publicada confirmou o ciclo completo de publicação, vínculo à vitrine e retirada. MVP-003 está concluído. A próxima entrega é a lista de desejos (MVP-004). Consulte a [homologação publicada](REVISAO-CATALOGO.md#08122026--aceite-publicado-de-mvp-003b).
+
+## 08/12/2026 — MVP-004 em verificação
+
+Lista de desejos implementada para itens próprios de creators e catálogo legado. A pessoa transfere suas escolhas locais para a conta em Meus favoritos, com confirmação de gravação e sem duplicatas. Ofertas retiradas ficam indisponíveis e podem ser removidas. Migração `20261208235533_creator_shop_wishlist` aplicada. SQL de isolamento, importação e retirada aprovado com rollback antes e depois da aplicação. O preview validou persistência, importação, isolamento entre sessões, retirada e remoção. A lista ficou acessível em uma rota comum para todos os perfis. Pendente publicação e conferência no domínio oficial.

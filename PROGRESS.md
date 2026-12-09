@@ -1,4 +1,4 @@
-Estado vigente em 09/12/2026: MVP-001 a MVP-009 concluídos. O MVP-010, Operação manual de pagamento, foi homologado no preview e aguarda publicação. As auditorias anteriores são históricas.
+Estado vigente em 09/12/2026: MVP-001 a MVP-009 concluídos. O MVP-010, Operação manual de pagamento, foi homologado no preview e aguarda publicação. O MVP-011, Atendimento e moderação, está em verificação. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -19,7 +19,8 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-008 | Concluído | Emissão, aceites e histórico homologados no preview. Deploy conferido no domínio oficial. |
 | MVP-009 | Concluído | Envio, download, comentário e aprovação homologados na prévia. Dados fictícios removidos e deploy conferido no domínio oficial. |
 | MVP-010 | Homologado no preview | Registro externo manual, histórico e privacidade verificados. Publicação pendente. |
-| MVP-011 a MVP-012 | Pendentes no aceite mínimo | Atendimento/moderação e homologação integrada. |
+| MVP-011 | Em verificação | Abertura de chamados e denúncias, triagem e histórico. Teste SQL aprovado. |
+| MVP-012 | Pendente | Homologação integrada. |
 
 ## Tarefa de configuração encerrada
 
@@ -237,3 +238,7 @@ Antes de marcar como pago, o responsável confere o comprovante na fonte externa
 A migração `20261209220431_manual_campaign_payments` foi aplicada. O [teste SQL](supabase/tests/manual-campaign-payments.sql) passou com rollback antes e depois. Foram exercitados entrega ainda sem aprovação, ausência de comprovante, data futura, idempotência, gravação desatualizada, consulta sem vínculo, privacidade da evidência e conservação do histórico.
 
 Na prévia da Vercel, a operação abriu o pagamento de uma entrega fictícia aprovada e registrou R$ 125,50 como pendente, depois como pago com uma referência fictícia. Após recarregar, a operação viu os dois eventos e a referência. A marca viu o valor e os estados sem a referência e sem formulário. A creator também acessou a tela em uma rodada anterior e a privacidade do histórico foi confirmada no teste SQL. O Supabase confirmou a remoção dos dados fictícios e dos dois eventos. A operação usa registros externos, sem movimentação financeira pela Diderot. O próximo incremento do plano é o MVP-011, Atendimento e moderação.
+
+## 09/12/2026 — MVP-011 em verificação
+
+O [Atendimento e moderação](docs/ATENDIMENTO-MODERACAO.md) reúne abertura de chamados e denúncias, triagem operacional, resposta para quem fez o relato e histórico privado da decisão. O teste SQL com dados descartáveis passou. A próxima etapa após o aceite do MVP-011 é o MVP-012, Homologação integrada.

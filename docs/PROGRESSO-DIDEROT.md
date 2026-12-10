@@ -767,7 +767,9 @@ O aceite no domínio oficial está registrado abaixo.
 
 O PNG, a pasta de teste e os registros fictícios foram removidos do Supabase. O [PR #8](https://github.com/marigranadoc/diderot-platform/pull/8) foi incorporado no commit `d33b6c5` e a Vercel aprovou o deploy. A rota Entrega e revisão abriu no domínio oficial e mostrou a mensagem de indisponibilidade para uma contratação inexistente. A próxima etapa é o MVP-010, Operação manual de pagamento.
 
-## 09/12/2026 — MVP-010 homologado no preview
+## 09/12/2026 — MVP-010 concluído e publicado
+
+O [PR #9](https://github.com/marigranadoc/diderot-platform/pull/9) foi incorporado à `main` no commit `5c0537b`. A [Vercel](https://vercel.com/mari-granado/diderot-platform/5jzqtE21sRAwp5HmzH5yjix77PzB) concluiu o deploy. No [domínio oficial](https://www.shopdiderot.com), a rota de pagamento respondeu com HTTP 200 e o título Pagamento da campanha.
 
 A aprovação da entrega libera a página de pagamento. A operação registra manualmente o pagamento externo em BRL ou USD. Cada atualização guarda valor em centavos, moeda, estado, motivo, responsável e data no histórico. Marca e creator acompanham valor e estado na contratação. A referência do comprovante, a origem e o motivo interno ficam restritos à operação.
 

@@ -149,6 +149,11 @@ function DeliveryWorkspace({userId,applicationId}:{userId:string;applicationId:s
   return <section className="brand-catalog" aria-label="Projeto de entrega">
     <Link className="text-link" href={(data.role==='operator'?'/admin':'/conta')+'/contratacoes/'+applicationId}>← Voltar à contratação</Link>
     <h2>{data.title}</h2><p>{data.brand}</p>
+    {data.latest_state==='approved'&&<div className="campaign-actions">
+      <Link className="dark-button" href={'/conta/contratacoes/'+applicationId+'/pagamento'}>
+        {data.role==='operator'?'Operar pagamento':'Acompanhar pagamento'}
+      </Link>
+    </div>}
     {loading&&<p role="status">Atualizando entrega…</p>}
     {notice&&<p role="status">{notice}</p>}
     {feedbackError&&<p role="alert">{feedbackError}</p>}

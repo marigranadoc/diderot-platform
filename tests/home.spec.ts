@@ -1,18 +1,24 @@
 import {test,expect} from '@playwright/test';
 
-test('HOME-01 estrutura editorial, fotografias e fonte Reckless',async({page},info)=>{
+test('HOME-01 estrutura editorial, fotografias e fallback tipográfico',async({page},info)=>{
+ const trialFontRequests:string[]=[];
+ page.on('request', request => {
+  if(new URL(request.url()).pathname.startsWith('/fonts/reckless/')) trialFontRequests.push(request.url());
+ });
  await page.goto('/');
  await expect(page.locator('.home-nav')).toHaveCSS('position','fixed');
  expect(await page.locator('[data-home-section]').evaluateAll(els=>els.map(e=>e.getAttribute('data-home-section')))).toEqual(['hero','mobile','curadoria','circulos','cta','categorias','marcas']);
  await expect(page.locator('.curator-mosaic>a')).toHaveCount(9);
  for(const grid of ['.circle-grid','.category-grid','.brand-grid'])await expect(page.locator(`${grid}>a`)).toHaveCount(8);
  await expect(page.locator('.footer-columns>section')).toHaveCount(5);
- await page.evaluate(()=>document.fonts.load('400 34px Reckless'));
- expect(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily)).toContain('Reckless');
- expect(await page.evaluate(()=>document.fonts.check('400 34px Reckless'))).toBe(true);
+ const headingFonts=await page.locator('h1').evaluate(heading=>getComputedStyle(heading).fontFamily);
+ expect(headingFonts).toContain('Reckless');
+ expect(headingFonts).toContain('Georgia');
  for(const image of await page.locator('.home-page img').all()){
   await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(e=>(e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
  }
+ await page.evaluate(async()=>{await document.fonts.ready;});
+ expect(trialFontRequests).toEqual([]);
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:`../../work/design-system/${info.project.name}-home-final.png`,fullPage:true});
 });
 

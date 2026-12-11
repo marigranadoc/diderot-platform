@@ -1,4 +1,4 @@
-Estado vigente em 09/12/2026: MVP-001 a MVP-009 concluídos. O MVP-010, Operação manual de pagamento, está publicado. O MVP-011, Atendimento e moderação, foi homologado no preview e aguarda publicação. As auditorias anteriores são históricas.
+Estado vigente em 11/12/2026: MVP-001 a MVP-009 concluídos. O MVP-010, Operação manual de pagamento, está publicado. O MVP-011, Atendimento e moderação, está publicado. O MVP-012 está em homologação. As auditorias anteriores são históricas.
 
 # Diderot — estado de execução
 
@@ -19,8 +19,8 @@ Inventário fechado de **12 entregas críticas**: **5 parcialmente implementadas
 | MVP-008 | Concluído | Emissão, aceites e histórico homologados no preview. Deploy conferido no domínio oficial. |
 | MVP-009 | Concluído | Envio, download, comentário e aprovação homologados na prévia. Dados fictícios removidos e deploy conferido no domínio oficial. |
 | MVP-010 | Concluído | Pagamento manual publicado. Registro, histórico e privacidade verificados. |
-| MVP-011 | Homologado no preview | Abertura, triagem, resolução e privacidade verificadas. Publicação pendente. |
-| MVP-012 | Pendente | Homologação integrada. |
+| MVP-011 | Publicado | Abertura, triagem, resolução e privacidade homologadas. Atendimento e fila conferidos no domínio oficial. |
+| MVP-012 | Em homologação | Verificações de produção, banco e interface em andamento. |
 
 ## Tarefa de configuração encerrada
 
@@ -244,3 +244,9 @@ Na prévia da Vercel, a operação abriu o pagamento de uma entrega fictícia ap
 ## 09/12/2026 — MVP-011 homologado no preview
 
 O [Atendimento e moderação](docs/ATENDIMENTO-MODERACAO.md) reúne abertura de chamados e denúncias, triagem operacional, resposta para quem fez o relato e histórico privado da decisão. O teste SQL com dados descartáveis passou antes e depois da migração aplicada. No preview, a creator abriu uma denúncia fictícia e recuperou o mesmo protocolo após recarregar. A administração registrou a triagem, a resolução e a resposta. A creator reabriu o chamado, viu o estado Resolvido e leu a resposta. O motivo interno ficou visível apenas para a operação. A fila recusou o acesso da conta de demonstração. A publicação aguarda aprovação. A próxima etapa após o aceite do MVP-011 é o MVP-012, Homologação integrada.
+
+## 11/12/2026 — MVP-011 publicado e MVP-012 iniciado
+
+O [PR #10](https://github.com/marigranadoc/diderot-platform/pull/10) entrou em `main` no commit `a374acb`. A [Vercel](https://vercel.com/mari-granado/diderot-platform/5vHruTMjgceYLPK4y86Et5nPVVVD) concluiu o deploy. No domínio oficial, `/ajuda` e `/admin/atendimento` responderam com HTTP 200 e os títulos esperados.
+
+A versão publicada iniciou a homologação integrada do MVP-012. A rodada e as pendências estão no [registro da homologação](docs/HOMOLOGACAO-MVP-0.1.md).

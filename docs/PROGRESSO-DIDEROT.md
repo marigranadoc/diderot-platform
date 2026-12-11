@@ -563,7 +563,7 @@ Build e testes de interface em conclusão. [Contrato e evidências](CATALOGO-MAR
 
 ## Incremento 48 — fechamento do MVP (19/11/2026)
 
-[Diagnóstico completo, matriz crítica, recortes e critérios de aceite](FECHAMENTO-MVP-0.1.md). Incremento 46 publicado; catálogo 47 local sem validação final. Última rodada: 1 aprovado, 3 falhas e 14 não executados. Correção de marco main feita em fonte, ainda sem revalidação. A revisão automática de permissões impediu atualizar o servidor por limite de uso; ação não executada, sem contorno e sem novo deploy.
+[Plano de lançamento e critérios de aceite](PLANO-LANCAMENTO-MVP.md). Incremento 46 publicado; catálogo 47 local sem validação final. Última rodada: 1 aprovado, 3 falhas e 14 não executados. Correção de marco main feita em fonte, ainda sem revalidação. A revisão automática de permissões impediu atualizar o servidor por limite de uso; ação não executada, sem contorno e sem novo deploy.
 
 Bloqueador confirmado: favoritos persistidos referenciam public.products; CreatorShopView apresenta salvar apenas para source_slug. Itens próprios/manuais do creator não completam a jornada de lista de desejos. Falta também conciliar favoritos de visitante e conta. Cadastro/recuperação exigem homologar entrega e uso dos e-mails, onboarding e retorno ao domínio oficial.
 
@@ -576,7 +576,7 @@ Verificação documental desta auditoria: `npm.cmd run check` aprovado (39 arqui
 
 ## Decisão de lançamento aprovada — 19/11/2026
 
-A usuária escolheu UGC + lojas desde o primeiro lançamento, incluindo campanhas, candidaturas, contratação e entrega, sem garantir este fim de semana. Esta decisão substitui a pendência de escolha registrada no diagnóstico 48. A alternativa de piloto apenas de lojas não foi selecionada; UGC continua obrigatório na 0.1. [Contrato e critérios de aceite](FECHAMENTO-MVP-0.1.md).
+A usuária escolheu UGC + lojas desde o primeiro lançamento, incluindo campanhas, candidaturas, contratação e entrega, sem garantir este fim de semana. Esta decisão substitui a pendência de escolha registrada no diagnóstico 48. A alternativa de piloto apenas de lojas não foi selecionada; UGC continua obrigatório na 0.1. [Contrato e critérios de aceite](../MVP.md).
 
 Ordem de dependências: finalizar/homologar catálogo privado → administração e publicação comercial → campanhas e perfis profissionais → candidaturas/seleção → contrato/direitos/aceites → entrega privada/versionada/revisão/aprovação. Favoritos próprios, continuidade visitante–conta, Auth, conteúdo real e homologação móvel são bloqueadores transversais. Preservar UI aprovada e adiar refinamentos não essenciais.
 
@@ -585,7 +585,7 @@ Provedor, cobrança/repasse e fonte de comissões ainda não escolhidos. A decis
 
 ## Incremento 49 — Ship Mode configurado (19/11/2026)
 
-Usuária solicitou incorporar o método e instalar somente o necessário. AGENTS existente ampliado; MVP.md fecha 12 entregas UGC + lojas, operação inicial de marca pelo administrador e pagamento manual registrado; PROGRESS.md concentra tarefa/estado/próxima ação, apontando ao histórico. [Método e seleção](SHIP-MODE.md). Não recomeçar o projeto, criar outro PRD, alterar identidade ou instalar framework completo.
+Usuária solicitou incorporar o método e instalar somente o necessário. AGENTS existente ampliado; MVP.md fecha 12 entregas UGC + lojas, operação inicial de marca pelo administrador e pagamento manual registrado; PROGRESS.md concentra tarefa/estado/próxima ação, apontando ao histórico. [Instruções de execução](../AGENTS.md). Não recomeçar o projeto, criar outro PRD, alterar identidade ou instalar framework completo.
 
 Instaladas diderot-ship-mode, verification-before-completion e systematic-debugging; as duas últimas da revisão 22f0b463e7a5e579904dd6211a520321035526f7 do Superpowers, com licença preservada. Três validações de skill aprovadas. PyYAML 6.0.3 isolado em work/skill-validation somente para executar o validador; erro inicial de encoding do Windows resolvido com UTF-8, sem editar o conteúdo upstream. Executing Plans avaliada e não instalada por dependências de framework que não são necessárias ao método local. Skills Vercel/Supabase existentes preservadas.
 
@@ -782,3 +782,9 @@ Na prévia da Vercel, a operação abriu o pagamento de uma entrega fictícia ap
 ## 09/12/2026 — MVP-011 homologado no preview
 
 O [Atendimento e moderação](ATENDIMENTO-MODERACAO.md) reúne abertura de chamados e denúncias, triagem operacional, resposta para quem fez o relato e histórico privado da decisão. O teste SQL com dados descartáveis passou antes e depois da migração aplicada. No preview, a creator abriu uma denúncia fictícia e recuperou o mesmo protocolo após recarregar. A administração registrou a triagem, a resolução e a resposta. A creator reabriu o chamado, viu o estado Resolvido e leu a resposta. O motivo interno ficou visível apenas para a operação. A fila recusou o acesso da conta de demonstração. A publicação aguarda aprovação. A próxima etapa após o aceite do MVP-011 é o MVP-012, Homologação integrada.
+
+## 11/12/2026 — MVP-011 publicado e MVP-012 iniciado
+
+O [PR #10](https://github.com/marigranadoc/diderot-platform/pull/10) entrou em `main` no commit `a374acb`. A [Vercel](https://vercel.com/mari-granado/diderot-platform/5vHruTMjgceYLPK4y86Et5nPVVVD) concluiu o deploy. No domínio oficial, `/ajuda` e `/admin/atendimento` responderam com HTTP 200 e os títulos esperados.
+
+A versão publicada iniciou a homologação integrada do MVP-012. A rodada e as pendências estão no [registro da homologação](HOMOLOGACAO-MVP-0.1.md).

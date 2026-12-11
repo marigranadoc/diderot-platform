@@ -34,7 +34,7 @@ Build e testes de interface ainda em conclusão. Capturas autenticadas são loca
 
 ## Pendência de homologação — 19/11/2026
 
-Última rodada: 1 aprovado, 3 falhas e 14 não executados. Marco main corrigido em fonte, sem revalidação. Atualização do servidor não executada por limite de uso da revisão automática de permissões. Interface ainda não concluída/publicada. [Fechamento do MVP](FECHAMENTO-MVP-0.1.md).
+Última rodada: 1 aprovado, 3 falhas e 14 não executados. Marco main corrigido em fonte, sem revalidação. Atualização do servidor não executada por limite de uso da revisão automática de permissões. Interface ainda não concluída/publicada. [Plano de lançamento do MVP](PLANO-LANCAMENTO-MVP.md).
 
 
 ## Revalidação do catálogo privado — 19/11/2026

@@ -1,6 +1,6 @@
 # Diderot MVP 0.1 — contrato de execução
 
-19/11/2026 · Ship Mode aprovado pela usuária. Visão completa: [PRD](docs/PRD-DIDEROT.md). Estado atual e próxima ação: [PROGRESS](PROGRESS.md). Diagnóstico: [fechamento](docs/FECHAMENTO-MVP-0.1.md). Este contrato restringe a execução, sem substituir a visão do PRD.
+19/11/2026 · Ship Mode aprovado pela usuária. Visão completa: [PRD](docs/PRD-DIDEROT.md). Estado atual e próxima ação: [PROGRESS](PROGRESS.md). Plano: [lançamento](docs/PLANO-LANCAMENTO-MVP.md). Este contrato restringe a execução, sem substituir a visão do PRD.
 
 ## Promessa fechada
 
@@ -29,7 +29,7 @@ Uma linha é uma entrega de negócio, não uma estimativa ou contagem de todas a
 | MVP-011 | Atendimento e moderação | Canal funcional, termos/privacidade aprovados pelos responsáveis, denúncia/retirada e suspensão de conteúdo; trilha de decisão; uso comercial/links identificados |
 | MVP-012 | Homologação e publicação | Jornadas incluídas passam com persistência real, erros, isolamento, computador/celulares; conteúdo inicial autorizado, monitoramento e rollback; versão identificada publicada e conferida no domínio oficial |
 
-## Estado vigente em 08/12/2026
+## Estado vigente em 11/12/2026
 
 MVP-001 e MVP-002 concluídos, conforme [aceite de contas e lojas](docs/ACEITE-CONTAS-LOJAS.md). MVP-003 concluído após homologação de publicação, vínculo e retirada no domínio oficial. [Registro da homologação](docs/REVISAO-CATALOGO.md#08122026--aceite-publicado-de-mvp-003b).
 
@@ -39,9 +39,13 @@ MVP-005 concluído. O registro e o redirecionamento foram validados no preview e
 
 MVP-006 concluído. Publicação, descoberta, pausa, retomada e encerramento foram homologados no preview. A descoberta e a rota administrativa foram conferidas em produção. [Registro de campanhas](docs/CAMPANHAS-RASCUNHOS.md).
 
+MVP-007 a MVP-010 concluídos e publicados. Os resultados de candidatura, contratação, entrega e pagamento manual estão no [registro de campanhas](docs/CAMPANHAS-RASCUNHOS.md).
+
+MVP-011 publicado. A abertura do chamado, a triagem, a resolução e a privacidade foram homologadas. [Atendimento e moderação](docs/ATENDIMENTO-MODERACAO.md).
+
 ## Próxima tarefa
 
-MVP-007, Candidatura e seleção. Implementar envio de candidatura e acompanhamento pela creator, análise pelo operador, decisão persistida e controle de duplicatas e vagas.
+MVP-012, Homologação e publicação. Validar as jornadas de ponta a ponta e confirmar as condições para abrir o piloto. [Registro da homologação](docs/HOMOLOGACAO-MVP-0.1.md).
 
 ## Fora da 0.1
 

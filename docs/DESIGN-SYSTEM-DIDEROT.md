@@ -30,3 +30,7 @@ Resultado registrado: auditoria integral 62/68, com seis falhas conhecidas (visi
 ## Revisão de apresentação — 14/11/2026
 
 A loja pública usa ícones SVG monocromáticos das redes sociais, com área de toque 44×44 e nome acessível. Perfis sem foto recebem silhueta neutra em círculo; não se exibe o texto Sem foto. Produtos mantêm os cards compactos do catálogo original, fotografia 4:5, grade de quatro colunas no desktop e duas no celular. Os rótulos de demonstração foram retirados da interface; as limitações acima descrevem a proveniência interna e pendências históricas, sem representar uma validação comercial do catálogo. Avisos de contas compartilhadas e ações indisponíveis permanecem objetivos.
+
+## Fonte editorial no deploy
+
+O CSS mantém Reckless como preferência local e Georgia como fonte de reserva. A versão publicada não solicita arquivos de avaliação. Uma máquina com Reckless instalado pode usá-lo durante a avaliação local.

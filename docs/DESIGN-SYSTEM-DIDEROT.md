@@ -1,5 +1,7 @@
 # Identidade visual e home Diderot
 
+**22/12/2026 · Em revisão.** Consulte as [jornadas de shopper, creator, marca e administração](JORNADAS-UX.md) para as alterações de interface, migração, verificações e pendências do piloto. O MVP-011 foi publicado em 11/12 e o MVP-012 segue em homologação.
+
 Atualização de 12/11/2026, baseada nos três arquivos de referência enviados pela usuária: design system, tokens e estrutura da home, além da captura de tela. As referências descrevem aparência e estrutura; não comprovam disponibilidade de serviços na Diderot.
 
 ## Implementação

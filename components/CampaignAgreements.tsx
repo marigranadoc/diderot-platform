@@ -37,7 +37,7 @@ function AgreementList({userId}:{userId:string}){
   return <>
     {loading&&<p role="status">Carregando contratações…</p>}
     {error&&<><p role="alert">{error}</p><button onClick={()=>setReload(value=>value+1)}>Tentar novamente</button></>}
-    {!loading&&!error&&rows.length===0&&<p>{page===0?'Você ainda não tem contratações disponíveis.':'Nenhuma contratação nesta página.'}</p>}
+    {!loading&&!error&&rows.length===0&&<p>{page===0?'Seus contratos, prazos, entregas e pagamentos aparecerão aqui após a seleção.':'Nenhuma contratação nesta página.'}</p>}
     {!loading&&rows.length>0&&<div className="campaign-list">{rows.slice(0,campaignPageSize).map(row=>
       <article key={row.application_id} className="service-card">
         <h2><Link href={'/conta/contratacoes/'+row.application_id}>{row.title}</Link></h2>

@@ -8,7 +8,7 @@ import PhotoCropDialog from './PhotoCropDialog';
 export function SignedShopImage({path,alt,avatar=false}:{path:string|null;alt:string;avatar?:boolean}){
  const [url,setUrl]=useState<string|null>(null),[failed,setFailed]=useState(false);
  useEffect(()=>{let active=true;setUrl(null);setFailed(false);if(path){const db=getBrowserClient();if(db)void db.storage.from('diderot-media').createSignedUrl(path,900).then(result=>{if(active){setUrl(result.data?.signedUrl??null);setFailed(!!result.error);}},()=>{if(active)setFailed(true);});}return()=>{active=false;};},[path]);
- return <div className={avatar?'shop-avatar':'shop-image'} role={avatar&&(!url||failed)?'img':undefined} aria-label={avatar&&(!url||failed)?'Foto de perfil não adicionada':undefined}>{url&&!failed?<img src={url} alt={alt} onError={()=>setFailed(true)}/>:avatar?<ProfileAvatarPlaceholder/>:<span>{failed?'Foto indisponível':path?'Carregando foto…':'Imagem indisponível'}</span>}</div>;
+ return <div className={avatar?'shop-avatar':'shop-image'} role={avatar&&(!url||failed)?'img':undefined} aria-label={avatar&&(!url||failed)?'Foto de perfil não adicionada':undefined}>{url&&!failed?<img src={url} alt={alt} onError={()=>setFailed(true)}/>:avatar?<ProfileAvatarPlaceholder/>:<span>{failed?'Foto indisponível':path?'Carregando foto…':'Adicione uma imagem'}</span>}</div>;
 }
 
 export default function ShopImageUpload({userId,kind,value,onChange,label,disabled=false,onBusyChange,avatar=kind!=='shop',imageHelp}:{userId:string;kind:'creator'|'brand'|'shop';value:string|null;onChange:(path:string|null)=>Promise<void>|void;label:string;disabled?:boolean;onBusyChange?:(busy:boolean)=>void;avatar?:boolean;imageHelp?:string}){

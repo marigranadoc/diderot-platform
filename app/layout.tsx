@@ -5,6 +5,7 @@ import './globals.css';
 import './experience.css';
 import './interactions.css';
 import './brand-catalog.css';
+import './workspace.css';
 export const metadata: Metadata = { title: 'Diderot — descobertas com intenção', description: 'Diderot: curadoria, coleções e descobertas.' };
 export const viewport:Viewport={themeColor:'#1f1f1f'};
 export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {

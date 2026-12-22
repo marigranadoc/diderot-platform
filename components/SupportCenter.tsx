@@ -87,7 +87,7 @@ function SupportWorkspace({userId,operator}:{userId:string;operator:boolean}){
   const busy=loading||saving;
   if(loadError)return <div className="service-card">
     <p role="alert">{loadError}</p>
-    <button onClick={()=>setVersion(current=>current+1)}>Tentar novamente</button>
+    {/permissão|autoriza/i.test(loadError)?<Link href="/conta">Voltar à minha conta</Link>:<button onClick={()=>setVersion(current=>current+1)}>Tentar novamente</button>}
   </div>;
   return <div className="grid min-w-0 gap-6">
     {status&&<p role="status">{status}</p>}

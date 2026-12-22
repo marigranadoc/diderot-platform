@@ -44,6 +44,8 @@ export default function CampaignAdministration(){
 }
 
 function CampaignQueue({userId}:{userId:string}){
+  const [states,setStates]=useState<Record<string,string>>({});
+  const [pendingOnly,filter]=useState(false);
   const [page,setPage]=useState(0),[selected,setSelected]=useState<string|null>(null),[revision,setRevision]=useState(0);
   const [rows,setRows]=useState<AdminCampaignRow[]>([]),[detail,setDetail]=useState<AdminCampaign|null>(null);
   const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
@@ -66,6 +68,8 @@ function CampaignQueue({userId}:{userId:string}){
         }else{
           if(!Array.isArray(result.data))throw Error();
           setRows(result.data as AdminCampaignRow[]);
+          const status=await db.rpc('campaign_review_states',{p_ids:result.data.map((r:AdminCampaignRow)=>r.id)});
+          if(active)setStates(status.data??{});
         }
       }catch(failure){if(active)setError(readable(failure));}
       finally{if(active)setLoading(false);}
@@ -102,7 +106,7 @@ function CampaignQueue({userId}:{userId:string}){
       <button type="button" disabled={loading||busy} onClick={()=>{setNotice('');setRevision(value=>value+1);}}>Atualizar campanhas</button>
     </div>
     {loading&&<p role="status">Carregando campanhas…</p>}
-    {error&&<p role="alert">{error}</p>}
+    {error&&<p role="alert">{error} <Link href="/conta">Voltar à minha conta</Link></p>}
     {notice&&<p role="status">{notice}</p>}
     {!loading&&detail&&<article className="campaign-list">
       <header>
@@ -126,9 +130,11 @@ function CampaignQueue({userId}:{userId:string}){
         blocked={busy||detail.errors.length>0} onAction={changeState}/>}
     </article>}
     {!loading&&!selected&&!error&&<>
+      <label><input type="checkbox" checked={pendingOnly} onChange={e=>filter(e.target.checked)}/> Somente envios para análise nesta página</label>
+      {pendingOnly&&!rows.some(r=>states[r.id]==='Em análise')&&<p>Nenhum envio nesta página.</p>}
       {rows.length===0?<p>Nenhum rascunho encontrado nesta página.</p>:<div className="campaign-list">
-        {rows.slice(0,campaignPageSize).map(row=><article className="service-card" key={row.id}>
-          <span className="eyebrow">{campaignStateLabels[row.state]}</span>
+        {rows.slice(0,campaignPageSize).filter(row=>!pendingOnly||states[row.id]==='Em análise').map(row=><article className="service-card" key={row.id}>
+          <span className="eyebrow">{states[row.id]||campaignStateLabels[row.state]}</span>
           <h2>{row.title}</h2><p>{row.brand}</p>
           <button onClick={()=>select(row.id)} aria-label={'Revisar '+row.title}>Revisar campanha</button>
         </article>)}

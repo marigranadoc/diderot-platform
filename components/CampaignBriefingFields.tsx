@@ -22,7 +22,7 @@ export function SlotBriefingFields({step,slots,onChange}:{step:number;slots:Slot
  if(!section)return null;
  return <>
   {slots.length===0&&<p>Nenhuma vaga planejada. Adicione uma modalidade na etapa 2 para definir suas condições.</p>}
-  {step===4&&<p>São condições planejadas de uso, sem licença concedida. O contrato e o aceite dos participantes ainda não estão disponíveis.</p>}
+  {step===4&&<p>São condições planejadas de uso, sem licença concedida. A licença só vale após o aceite das condições.</p>}
   {step===5&&<p>Valores em reais, separados da estimativa da etapa 2. Vazio significa não informado; zero é explicitamente sem remuneração nessa categoria. Não há cobrança, saldo ou pagamento.</p>}
   {slots.map((slot,index)=><section key={slot.modality} className="campaign-slot" aria-label={`${steps[step]} ${labels[slot.modality]}`}><h5>{labels[slot.modality]} · {slot.quantity} vagas planejadas</h5>
    {step===2&&slot.modality==='ugc'&&<p>UGC não exige audiência mínima. Publicação nas redes só será exigida se marcada explicitamente nos entregáveis.</p>}

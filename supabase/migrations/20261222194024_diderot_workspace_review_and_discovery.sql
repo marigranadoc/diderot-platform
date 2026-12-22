@@ -1,5 +1,5 @@
 -- Only the published storefront is discoverable. Never project private portfolio or drafts.
-create function public.discover_shops(p_search text default '', p_offset integer default 0)
+create function diderot_private.discover_shops(p_search text default '', p_offset integer default 0)
 returns table(slug text, name text, bio text, avatar text, categories text[], products int)
 language sql stable security definer set search_path='' as $$
  with shops as materialized (
@@ -12,8 +12,8 @@ language sql stable security definer set search_path='' as $$
  from cards c where strpos(lower(concat_ws(' ',c.doc->>'name',c.doc->>'bio',array_to_string(c.tags,' '))),lower(left(coalesce(p_search,''),100)))>0
  order by c.published_at desc,c.slug limit 25 offset greatest(0,p_offset)
 $$;
-revoke all on function public.discover_shops(text,integer) from public;
-grant execute on function public.discover_shops(text,integer) to anon,authenticated;
+revoke all on function diderot_private.discover_shops(text,integer) from public;
+grant execute on function diderot_private.discover_shops(text,integer) to anon,authenticated;
 
 create table diderot_private.briefing_requests(
  campaign_id uuid primary key references public.campaign_drafts(id) on delete cascade,
@@ -22,7 +22,7 @@ create table diderot_private.briefing_requests(
 alter table diderot_private.briefing_requests enable row level security;
 revoke all on diderot_private.briefing_requests from public,anon,authenticated;
 
-create function public.request_campaign_review(p_id uuid,p_revision integer)
+create function diderot_private.request_campaign_review(p_id uuid,p_revision integer)
 returns text[] language plpgsql security definer set search_path='' as $$
 declare problems text[];
 begin
@@ -40,9 +40,9 @@ begin
  return array[]::text[];
 end $$;
 
-create function public.campaign_review_states(p_ids uuid[])
+create function diderot_private.campaign_review_states(p_ids uuid[])
 returns jsonb language sql stable security definer set search_path='' as $$
- select coalesce(jsonb_object_agg(d.id,case when p.state='published' then 'Publicada'
+ select coalesce(jsonb_object_agg(d.id,case when p.state='published' and not diderot_private.campaign_is_open(p.state,p.application_deadline) then 'Encerrada' when p.state='published' then 'Publicada'
  when p.state='closed' then 'Encerrada' when p.state='paused' then 'Pausada'
  when r.revision=d.revision then 'Em análise' else 'Rascunho' end),'{}'::jsonb)
  from public.campaign_drafts d join public.organizations o on o.id=d.organization_id
@@ -51,11 +51,39 @@ returns jsonb language sql stable security definer set search_path='' as $$
  where d.id=any(p_ids) and (o.owner_user_id=auth.uid() or diderot_private.can_manage_campaign_publication())
 $$;
 
-create function public.my_shop_activity()
+create function diderot_private.my_shop_activity()
 returns table(item_id uuid, clicks bigint) language sql stable security definer set search_path='' as $$
  select a.item_id,count(*) from diderot_private.affiliate_clicks a
  where a.creator_user_id=auth.uid() and a.clicked_at>=now()-interval '30 days'
  group by a.item_id order by count(*) desc,a.item_id
 $$;
-revoke all on function public.request_campaign_review(uuid,integer),public.campaign_review_states(uuid[]),public.my_shop_activity() from public,anon;
-grant execute on function public.request_campaign_review(uuid,integer),public.campaign_review_states(uuid[]),public.my_shop_activity() to authenticated;
+revoke all on function diderot_private.request_campaign_review(uuid,integer),diderot_private.campaign_review_states(uuid[]),diderot_private.my_shop_activity() from public,anon;
+grant execute on function diderot_private.request_campaign_review(uuid,integer),diderot_private.campaign_review_states(uuid[]),diderot_private.my_shop_activity() to authenticated;
+
+create function public.discover_shops(p_search text default '', p_offset integer default 0) returns table(slug text, name text, bio text, avatar text, categories text[], products int)
+language sql stable security invoker set search_path='' as $$
+ select * from diderot_private.discover_shops(p_search,p_offset)
+$$;
+revoke all on function public.discover_shops(text,integer) from public,anon,authenticated;
+grant execute on function public.discover_shops(text,integer) to anon,authenticated;
+
+create function public.campaign_review_states(p_ids uuid[]) returns jsonb
+language sql stable security invoker set search_path='' as $$
+ select diderot_private.campaign_review_states(p_ids)
+$$;
+revoke all on function public.campaign_review_states(uuid[]) from public,anon,authenticated;
+grant execute on function public.campaign_review_states(uuid[]) to authenticated;
+
+create function public.request_campaign_review(p_id uuid,p_revision integer) returns text[]
+language sql volatile security invoker set search_path='' as $$
+ select diderot_private.request_campaign_review(p_id,p_revision)
+$$;
+revoke all on function public.request_campaign_review(uuid,integer) from public,anon,authenticated;
+grant execute on function public.request_campaign_review(uuid,integer) to authenticated;
+
+create function public.my_shop_activity() returns table(item_id uuid, clicks bigint)
+language sql stable security invoker set search_path='' as $$
+ select * from diderot_private.my_shop_activity()
+$$;
+revoke all on function public.my_shop_activity() from public,anon,authenticated;
+grant execute on function public.my_shop_activity() to authenticated;

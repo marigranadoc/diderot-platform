@@ -21,6 +21,7 @@ export default function BrandWorkspace({mode='home'}:{mode?:'home'|'list'|'new'}
  const [message,setMessage]=useState(''),[success,setSuccess]=useState(false);
  const [teamOpen,setTeamOpen]=useState(false),[teamNotice,setTeamNotice]=useState('');
  const [campaignOpen,setCampaignOpen]=useState(false),[campaignDirty,setCampaignDirty]=useState(false);
+ useEffect(()=>{if(!organizations||mode!=='home'||(!teamOpen&&!campaignOpen))return;const frame=requestAnimationFrame(()=>document.querySelector('.organization-team,.campaign-workspace')?.scrollIntoView({block:'start'}));return()=>cancelAnimationFrame(frame)},[teamOpen,campaignOpen,organizations,mode]);
  useUnsavedChanges(campaignDirty||form.name!==''&&JSON.stringify(form)!==JSON.stringify(organizations?.find(x=>x.id===editing)?{name:organizations.find(x=>x.id===editing)!.name,website:organizations.find(x=>x.id===editing)!.website,description:organizations.find(x=>x.id===editing)!.description}:blank));
  useEffect(()=>{const sync=()=>{if(campaignDirty)return;if(window.location.hash==='#campaigns'){setCampaignOpen(true);setTeamOpen(false);}else if(window.location.hash==='#team'){setTeamOpen(true);setCampaignOpen(false);}};sync();window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync);},[campaignDirty]);
  const generation=useRef(0),verifiedOwner=useRef<string|null>(null),writing=useRef(false);

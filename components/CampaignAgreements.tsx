@@ -35,6 +35,7 @@ function AgreementList({userId}:{userId:string}){
   },[userId,page,reload]);
 
   return <>
+    <ol className="dd-timeline" aria-label="Etapas dos trabalhos"><li>Aceite</li><li>Produção</li><li>Revisão</li><li>Pagamento externo</li></ol>
     {loading&&<p role="status">Carregando contratações…</p>}
     {error&&<><p role="alert">{error}</p><button onClick={()=>setReload(value=>value+1)}>Tentar novamente</button></>}
     {!loading&&!error&&rows.length===0&&<p>{page===0?'Seus contratos, prazos, entregas e pagamentos aparecerão aqui após a seleção.':'Nenhuma contratação nesta página.'}</p>}

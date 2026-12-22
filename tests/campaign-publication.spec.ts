@@ -1,6 +1,7 @@
 import {expect,test} from '@playwright/test';
 
 test('CMP-PUB-01 publicação, pausa, retomada e encerramento consultam a versão confirmada',async({page})=>{
+  await page.route("**/rest/v1/rpc/campaign_review_states",r=>r.fulfill({json:{}}));
   const userId='11111111-1111-4111-8111-111111111111';
   const campaignId='22222222-2222-4222-8222-222222222222';
   const user={id:userId,aud:'authenticated',role:'authenticated',email:'fixture@example.invalid',app_metadata:{},user_metadata:{},created_at:'2026-11-01T00:00:00Z'};
@@ -46,7 +47,7 @@ test('CMP-PUB-01 publicação, pausa, retomada e encerramento consultam a versã
     ['Publicar campanha','Publicada'],['Pausar campanha','Pausada'],
     ['Retomar campanha','Publicada'],['Encerrar campanha','Encerrada'],
   ]){
-    if(label==='Encerrar campanha')await page.getByLabel('Ação',{exact:true}).selectOption('close');
+    if(label==='Encerrar campanha')await page.getByRole('combobox',{name:'Ação',exact:true}).selectOption('close');
     const button=page.getByRole('button',{name:label,exact:true});
     await expect(button).toBeDisabled();
     await reason.fill('Motivo da homologação');

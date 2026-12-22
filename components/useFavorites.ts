@@ -188,5 +188,5 @@ export function useFavorites() {
     }, 'Não foi possível concluir a importação. Recarregue a página para conferir e tente novamente.');
   }
 
-  return {saved, shopSaved, busy, error, notice, guestCount, signedIn: !!userId, toggle, importGuestFavorites};
+  return {userId, saved, shopSaved, busy, error, notice, guestCount, signedIn: !!userId, toggle, importGuestFavorites};
 }

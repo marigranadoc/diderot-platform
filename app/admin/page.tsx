@@ -3,10 +3,10 @@ import CatalogAdministration from '../../components/CatalogReview';
 
 export default function AdministrationPage(){
   return <main id="conteudo" className="page-shell">
-    <nav className="campaign-actions" aria-label="Administração">
-      <Link href="/admin/campanhas">Administrar campanhas</Link>
+    <header className="dd-ops"><span className="eyebrow">Operação Diderot</span><h2>Central administrativa</h2><p>Revise o catálogo, acompanhe as campanhas e responda aos chamados.</p></header><nav className="dd-work" aria-label="Administração">
+      <Link href="#catalogo">Revisar catálogo</Link><Link href="/admin/campanhas">Administrar campanhas</Link>
       <Link href="/admin/atendimento">Atendimento e moderação</Link>
     </nav>
-    <CatalogAdministration/>
+    <div id="catalogo"><CatalogAdministration/></div>
   </main>;
 }

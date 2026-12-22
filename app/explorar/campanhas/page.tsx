@@ -1,7 +1,7 @@
 import CampaignExplorer from '../../../components/CampaignExplorer';
 import Link from 'next/link';
 import {listLiveCampaigns} from '../../../lib/live-campaign-store';
-import {campaignDate,campaignKinds} from '../../../lib/live-campaigns';
+import LiveOpportunities from '../../../components/LiveOpportunities';
 
 export const dynamic='force-dynamic';
 
@@ -17,12 +17,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{pagina?
         <h2 id="campanhas-publicadas">Campanhas publicadas</h2>
         {!feed?<p role="alert">As campanhas estão temporariamente indisponíveis. Recarregue a página para tentar novamente.</p>
           :feed.cards.length===0?<p>{page===1?'Nenhuma campanha publicada com prazo vigente.':'Nenhuma campanha nesta página.'}</p>
-          :<div className="demo-account-grid">{feed.cards.map(campaign=><article className="service-card" key={campaign.id}>
-              <span className="eyebrow">{campaignKinds[campaign.campaign_type]}{campaign.category&&' · '+campaign.category}</span>
-              <h3><Link href={'/campanhas/'+campaign.id}>{campaign.title}</Link></h3>
-              <p>{campaign.brand}</p>
-              <p>{campaign.quantity} {campaign.quantity===1?'vaga':'vagas'} · Prazo {campaignDate(campaign.application_deadline)}</p>
-            </article>)}</div>}
+          :<LiveOpportunities cards={feed.cards}/> }
         {(page>1||feed?.hasNext)&&<nav className="campaign-actions" aria-label="Páginas de campanhas publicadas">
           {page>1&&<Link href={'?pagina='+(page-1)+'#campanhas-publicadas'}>Página anterior</Link>}
           {feed?.hasNext&&<Link href={'?pagina='+(page+1)+'#campanhas-publicadas'}>Próxima página</Link>}

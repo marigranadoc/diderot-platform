@@ -15,6 +15,8 @@ async function setup(page:Page,mode:'owner'|'member'|'none'='owner'){
  await page.route('**/auth/v1/user',route=>route.fulfill({json:user}));
  await page.route('**/rest/v1/organizations**',route=>route.fulfill({json:route.request().url().includes('id=eq.')?(mode==='none'?null:{id:org}):mode==='none'?[]:[organization]}));
  await page.route('**/rest/v1/organization_members**',route=>route.fulfill({json:mode==='none'?[]:[{organization_id:org,role:mode}]}));
+ await page.route('**/rest/v1/rpc/campaign_review_states',r=>r.fulfill({json:{}}));
+ await page.route('**/rest/v1/account_profiles**',r=>r.fulfill({json:{account_type:'brand',display_name:'Marina',onboarding_completed:true}}));
  const state={rows:[] as Row[],requests:[] as Request[],failRead:false,failSave:false,loseResponse:false,conflict:false,invalid:false};
  const receipts=new Map<string,Row>();
  await page.route('**/rest/v1/campaign_drafts**',route=>{
@@ -40,17 +42,17 @@ async function create(page:Page){await page.getByRole('button',{name:'Novo rascu
 
 test('CAMP-01 contrato: salvar híbrida, reler após reload, editar e descartar',async({page},info)=>{
  const state=await setup(page);await create(page);
- await page.getByRole('button',{name:'Etapa 2: Modalidades/vagas',exact:true}).click();
+ await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();
  await page.getByRole('combobox',{name:'Tipo de campanha',exact:true}).selectOption('hybrid');
  await page.getByLabel('Planejar vagas UGC',{exact:true}).check();await page.getByLabel('Quantidade UGC',{exact:true}).fill('2');await page.getByLabel('Estimativa por creator UGC (R$, opcional)',{exact:true}).fill('150,50');
  await page.getByLabel('Planejar vagas Influencer',{exact:true}).check();
  await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();
- await expect(page.getByRole('status')).toContainText('salvo e relido do banco');expect(state.requests[0].p_document.slots.map(({modality,quantity,budget_per_creator_cents})=>({modality,quantity,budget_per_creator_cents}))).toEqual([{modality:'ugc',quantity:2,budget_per_creator_cents:15050},{modality:'influencer',quantity:1,budget_per_creator_cents:null}]);
+ await expect(page.getByRole('status')).toContainText('Rascunho salvo');expect(state.requests[0].p_document.slots.map(({modality,quantity,budget_per_creator_cents})=>({modality,quantity,budget_per_creator_cents}))).toEqual([{modality:'ugc',quantity:2,budget_per_creator_cents:15050},{modality:'influencer',quantity:1,budget_per_creator_cents:null}]);
  expect(state.requests[0].p_document).not.toHaveProperty('status');
  await page.reload();await page.getByRole('button',{name:'Campanhas em rascunho',exact:true}).click();await page.getByRole('button',{name:'Abrir rascunho',exact:true}).click();
- await expect(page.getByLabel('Título da campanha',{exact:true})).toHaveValue('Lançamento demonstrativo');await page.getByRole('button',{name:'Etapa 2: Modalidades/vagas',exact:true}).click();await expect(page.getByLabel('Quantidade UGC',{exact:true})).toHaveValue('2');await page.getByRole('button',{name:'Etapa 1: Informações gerais',exact:true}).click();
+ await expect(page.getByLabel('Título da campanha',{exact:true})).toHaveValue('Lançamento demonstrativo');await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();await expect(page.getByLabel('Quantidade UGC',{exact:true})).toHaveValue('2');await page.getByRole('button',{name:'Etapa 1: Campanha',exact:true}).click();
  await page.getByLabel('Título da campanha',{exact:true}).fill('Lançamento editado');await expect(page.getByRole('button',{name:'Atualizar organizações',exact:true})).toBeDisabled();
- await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('salvo e relido');expect(state.rows[0].revision).toBe(2);expect(Object.keys(state.requests[1].p_document).sort()).toEqual(['title','campaign_type','description','objective','category','starts_on','ends_on','application_deadline','slots','briefing'].sort());
+ await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('Rascunho salvo');expect(state.rows[0].revision).toBe(2);expect(Object.keys(state.requests[1].p_document).sort()).toEqual(['title','campaign_type','description','objective','category','starts_on','ends_on','application_deadline','slots','briefing'].sort());
  await page.getByLabel('Título da campanha',{exact:true}).fill('Não salvar');await page.getByRole('button',{name:'Cancelar edição',exact:true}).click();await expect(page.getByText('Descartar as alterações que ainda não foram salvas?',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Descartar alterações',exact:true}).click();expect(state.rows[0].title).toBe('Lançamento editado');
  await page.getByRole('button',{name:'Abrir rascunho',exact:true}).click();await expect(page.getByLabel('Título da campanha',{exact:true})).toHaveValue('Lançamento editado');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`../../work/screenshots/${info.project.name}-campanhas.png`,fullPage:true});
@@ -59,19 +61,19 @@ test('CAMP-01 contrato: salvar híbrida, reler após reload, editar e descartar'
 test('CAMP-02 contrato: datas e estimativas inválidas bloqueiam gravação, UGC sem seguidores',async({page})=>{
  const state=await setup(page);await create(page);
  await page.getByLabel('Início (opcional)',{exact:true}).fill('2027-02-10');await page.getByLabel('Término (opcional)',{exact:true}).fill('2027-02-01');await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('término deve');expect(state.requests).toHaveLength(0);
- await page.getByLabel('Término (opcional)',{exact:true}).fill('2027-02-20');await page.getByRole('button',{name:'Etapa 2: Modalidades/vagas',exact:true}).click();await page.getByLabel('Planejar vagas UGC',{exact:true}).check();await page.getByLabel('Estimativa por creator UGC (R$, opcional)',{exact:true}).fill('1,234');await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('duas casas decimais');expect(state.requests).toHaveLength(0);
- await page.getByLabel('Estimativa por creator UGC (R$, opcional)',{exact:true}).fill('');await page.getByRole('button',{name:'Etapa 3: Requisitos',exact:true}).click();await expect(page.getByLabel(/mínimo de seguidores/i)).toHaveCount(0);await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('salvo e relido');expect(state.requests[0].p_document.slots[0].budget_per_creator_cents).toBeNull();
+ await page.getByLabel('Término (opcional)',{exact:true}).fill('2027-02-20');await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();await page.getByLabel('Planejar vagas UGC',{exact:true}).check();await page.getByLabel('Estimativa por creator UGC (R$, opcional)',{exact:true}).fill('1,234');await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('duas casas decimais');expect(state.requests).toHaveLength(0);
+ await page.getByLabel('Estimativa por creator UGC (R$, opcional)',{exact:true}).fill('');await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();await expect(page.getByLabel(/mínimo de seguidores/i)).toHaveCount(0);await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('Rascunho salvo');expect(state.requests[0].p_document.slots[0].budget_per_creator_cents).toBeNull();
 });
 
 test('CAMP-03 contrato: resposta perdida preserva campos e usa a mesma tentativa sem duplicar',async({page})=>{
  const state=await setup(page);await create(page);state.loseResponse=true;await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('Não foi possível confirmar');await expect(page.getByRole('status')).toHaveCount(0);await expect(page.getByLabel('Título da campanha',{exact:true})).toHaveValue('Lançamento demonstrativo');
- await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('salvo e relido');expect(state.requests).toHaveLength(2);expect(state.requests[0].p_request).toBe(state.requests[1].p_request);expect(state.requests[0].p_id).toBe(state.requests[1].p_id);expect(state.rows).toHaveLength(1);
+ await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('Rascunho salvo');expect(state.requests).toHaveLength(2);expect(state.requests[0].p_request).toBe(state.requests[1].p_request);expect(state.requests[0].p_id).toBe(state.requests[1].p_id);expect(state.rows).toHaveLength(1);
 });
 
 test('CAMP-04 contrato: conflito e erro de releitura não anunciam sucesso',async({page})=>{
  const state=await setup(page);await create(page);state.conflict=true;await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('outra sessão');await expect(page.getByLabel('Título da campanha',{exact:true})).toHaveValue('Lançamento demonstrativo');
  state.conflict=false;state.failRead=true;await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('Não foi possível confirmar');await expect(page.getByRole('status')).toHaveCount(0);
- state.failRead=false;await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('salvo e relido');expect(state.rows).toHaveLength(1);
+ state.failRead=false;await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('Rascunho salvo');expect(state.rows).toHaveLength(1);
 });
 
 test('CAMP-05 contrato: membro consulta sem editar, metadata não promove papel',async({page})=>{
@@ -100,7 +102,7 @@ test('CAMP-07 saída em outra aba descarta resposta pendente de campanhas',async
 test('CAMP-08 conta sem organização recebe orientação sem liberar criação',async({page})=>{
  const state=await setup(page,'none');await expect(page.getByText('Cadastre uma organização para planejar sua primeira campanha.',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Novo rascunho',exact:true})).toHaveCount(0);expect(state.requests).toHaveLength(0);
 });
-test('CAMP-09 contrato: sete etapas, condições por modalidade e releitura completa',async({page},info)=>{
+test('CAMP-09 contrato: cinco etapas, condições por modalidade e releitura completa',async({page},info)=>{
  const state=await setup(page);await create(page);
  await page.getByLabel('Descrição',{exact:true}).fill('Briefing privado para conteúdo de lançamento');
  await page.getByLabel('Objetivo',{exact:true}).fill('Apresentar os materiais');
@@ -109,31 +111,31 @@ test('CAMP-09 contrato: sete etapas, condições por modalidade e releitura comp
  await page.getByLabel('Referências visuais (um link HTTPS por linha)',{exact:true}).fill('https://example.invalid/editorial');
  await page.getByRole('button',{name:'Adicionar produto de referência',exact:true}).click();
  await page.getByLabel('Nome do produto 1',{exact:true}).fill('Bolsa fictícia');await page.getByLabel('Link do produto 1',{exact:true}).fill('https://example.invalid/bolsa');
- await page.getByRole('button',{name:'Etapa 2: Modalidades/vagas',exact:true}).click();
+ await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();
  await page.getByRole('combobox',{name:'Tipo de campanha',exact:true}).selectOption('hybrid');
  await page.getByLabel('Planejar vagas UGC',{exact:true}).check();await page.getByLabel('Planejar vagas Influencer',{exact:true}).check();
- await page.getByRole('button',{name:'Etapa 3: Requisitos',exact:true}).click();
+ await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();
  await page.getByLabel('Idiomas — UGC',{exact:true}).fill('Português');await page.getByLabel('Mínimo de seguidores (opcional) — Influencer',{exact:true}).fill('500');
  await expect(page.getByLabel('Mínimo de seguidores (opcional) — UGC',{exact:true})).toHaveCount(0);
- await page.getByRole('button',{name:'Etapa 4: Entregáveis',exact:true}).click();
+ await page.getByRole('button',{name:'Etapa 3: Conteúdo',exact:true}).click();
  await page.getByLabel('Quantidade de vídeos — UGC',{exact:true}).fill('2');await page.getByLabel('Prazo de entrega (opcional) — UGC',{exact:true}).fill('2027-01-18');
  await expect(page.getByLabel('Exigir publicação nas redes do creator — UGC',{exact:true})).not.toBeChecked();
  await page.getByLabel('Exigir publicação nas redes do creator — Influencer',{exact:true}).check();
- await page.getByRole('button',{name:'Etapa 5: Direitos de uso',exact:true}).click();
+ await page.getByRole('button',{name:'Etapa 4: Condições',exact:true}).click();
  await page.getByLabel('Planejar uso orgânico — UGC',{exact:true}).check();await page.getByLabel('Prazo de uso (meses) — UGC',{exact:true}).fill('3');
- await page.getByRole('button',{name:'Etapa 6: Remuneração',exact:true}).click();
+ await page.getByRole('button',{name:'Etapa 4: Condições',exact:true}).click();
  await page.getByLabel('Remuneração por produção (R$) — UGC',{exact:true}).fill('150,50');await page.getByLabel('Remuneração por publicação (R$) — UGC',{exact:true}).fill('0');await page.getByLabel('Comissão por venda (%) — Influencer',{exact:true}).fill('12,50');
- await page.getByRole('button',{name:'Etapa 7: Revisão/publicação',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Etapa 7 de 7: Revisão/publicação',exact:true})).toBeFocused();
+ await page.getByRole('button',{name:'Etapa 5: Revisão e envio',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Etapa 5 de 5: Revisão e envio',exact:true})).toBeFocused();
  await expect(page.getByText('A administração revisa as condições e decide se publica a oportunidade.',{exact:false})).toBeVisible();await expect(page.getByRole('button',{name:'Publicar',exact:true})).toHaveCount(0);
- await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('salvo e relido');
+ await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('Rascunho salvo');
  const doc=state.requests[0].p_document;expect(doc.briefing?.products).toEqual([{name:'Bolsa fictícia',url:'https://example.invalid/bolsa'}]);
  expect(doc.slots[0].briefing).toMatchObject({requirements:{languages:'Português',min_followers:null},deliverables:{videos:2,posting_required:false,deadline:'2027-01-18'},rights:{organic:true,duration_months:3},compensation:{production_fee_cents:15050,publication_fee_cents:0,commission_basis_points:null}});
  expect(doc.slots[1].briefing).toMatchObject({requirements:{min_followers:500},deliverables:{posting_required:true},compensation:{commission_basis_points:1250}});
  await page.reload();await page.getByRole('button',{name:'Campanhas em rascunho',exact:true}).click();await page.getByRole('button',{name:'Abrir rascunho',exact:true}).click();
  await expect(page.getByLabel('Tom de voz',{exact:true})).toHaveValue('Editorial e natural');await expect(page.getByLabel('Nome do produto 1',{exact:true})).toHaveValue('Bolsa fictícia');
- await page.getByRole('button',{name:'Etapa 3: Requisitos',exact:true}).click();await expect(page.getByLabel('Mínimo de seguidores (opcional) — Influencer',{exact:true})).toHaveValue('500');
- await page.getByRole('button',{name:'Etapa 6: Remuneração',exact:true}).click();await expect(page.getByLabel('Remuneração por produção (R$) — UGC',{exact:true})).toHaveValue('150,50');await expect(page.getByLabel('Remuneração por publicação (R$) — UGC',{exact:true})).toHaveValue('0,00');await expect(page.getByLabel('Comissão por venda (%) — Influencer',{exact:true})).toHaveValue('12,50');
+ await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();await expect(page.getByLabel('Mínimo de seguidores (opcional) — Influencer',{exact:true})).toHaveValue('500');
+ await page.getByRole('button',{name:'Etapa 4: Condições',exact:true}).click();await expect(page.getByLabel('Remuneração por produção (R$) — UGC',{exact:true})).toHaveValue('150,50');await expect(page.getByLabel('Remuneração por publicação (R$) — UGC',{exact:true})).toHaveValue('0,00');await expect(page.getByLabel('Comissão por venda (%) — Influencer',{exact:true})).toHaveValue('12,50');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`../../work/screenshots/${info.project.name}-briefing-condicoes.png`,fullPage:true});
 });
@@ -141,17 +143,34 @@ test('CAMP-09 contrato: sete etapas, condições por modalidade e releitura comp
 test('CAMP-10 contrato: referências, precisão e rejeição do banco preservam os campos',async({page})=>{
  const state=await setup(page);await create(page);await page.getByLabel('Referências visuais (um link HTTPS por linha)',{exact:true}).fill('javascript:alert(1)');
  await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('HTTPS');expect(state.requests).toHaveLength(0);await expect(page.getByLabel('Título da campanha',{exact:true})).toHaveValue('Lançamento demonstrativo');
- await page.getByLabel('Referências visuais (um link HTTPS por linha)',{exact:true}).fill('https://example.invalid/reference');await page.getByRole('button',{name:'Etapa 2: Modalidades/vagas',exact:true}).click();await page.getByLabel('Planejar vagas UGC',{exact:true}).check();
- await page.getByRole('button',{name:'Etapa 6: Remuneração',exact:true}).click();await page.getByLabel('Comissão por venda (%) — UGC',{exact:true}).fill('12,345');await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('Comissão por venda');expect(state.requests).toHaveLength(0);
+ await page.getByLabel('Referências visuais (um link HTTPS por linha)',{exact:true}).fill('https://example.invalid/reference');await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();await page.getByLabel('Planejar vagas UGC',{exact:true}).check();
+ await page.getByRole('button',{name:'Etapa 4: Condições',exact:true}).click();await page.getByLabel('Comissão por venda (%) — UGC',{exact:true}).fill('12,345');await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('Comissão por venda');expect(state.requests).toHaveLength(0);
  await page.getByLabel('Comissão por venda (%) — UGC',{exact:true}).fill('0');state.invalid=true;await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('main').getByRole('alert')).toContainText('banco rejeitou');await expect(page.getByLabel('Comissão por venda (%) — UGC',{exact:true})).toHaveValue('0');await expect(page.getByRole('status')).toHaveCount(0);
- state.invalid=false;await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('salvo e relido');expect(state.requests[0].p_request).toBe(state.requests[1].p_request);
+ state.invalid=false;await page.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(page.getByRole('status')).toContainText('Rascunho salvo');expect(state.requests[0].p_request).toBe(state.requests[1].p_request);
 });
 
 test('CAMP-11 contrato: membro consulta condições em todas as etapas sem editar',async({page})=>{
  const state=await setup(page,'member');state.rows=[{id:'44444444-4444-4444-8444-444444444444',organization_id:org,title:'Condições privadas',campaign_type:'ugc',description:'',objective:'',category:'',starts_on:null,ends_on:null,application_deadline:null,status:'draft',revision:1,briefing:{tone:'Editorial',messages:'',restrictions:'',references:[],products:[]},campaign_draft_slots:[{modality:'ugc',quantity:1,budget_per_creator_cents:null,briefing:{requirements:{languages:'Português'},deliverables:{videos:2},rights:{paid:true},compensation:{production_fee_cents:10000}}}]}];
  await page.getByRole('button',{name:'Atualizar rascunhos',exact:true}).click();await page.getByRole('button',{name:'Consultar rascunho',exact:true}).click();await expect(page.getByLabel('Tom de voz',{exact:true})).toBeDisabled();
- await page.getByRole('button',{name:'Etapa 3: Requisitos',exact:true}).click();await expect(page.getByLabel('Idiomas — UGC',{exact:true})).toHaveValue('Português');await expect(page.getByLabel('Idiomas — UGC',{exact:true})).toBeDisabled();
- await page.getByRole('button',{name:'Etapa 5: Direitos de uso',exact:true}).click();await expect(page.getByLabel('Planejar uso em mídia paga — UGC',{exact:true})).toBeChecked();await expect(page.getByLabel('Planejar uso em mídia paga — UGC',{exact:true})).toBeDisabled();
- await page.getByRole('button',{name:'Etapa 6: Remuneração',exact:true}).click();await expect(page.getByLabel('Remuneração por produção (R$) — UGC',{exact:true})).toHaveValue('100,00');await expect(page.getByLabel('Remuneração por produção (R$) — UGC',{exact:true})).toBeDisabled();
- await page.getByRole('button',{name:'Etapa 7: Revisão/publicação',exact:true}).click();await expect(page.getByRole('button',{name:'Salvar rascunho',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Novo rascunho',exact:true})).toHaveCount(0);expect(state.requests).toHaveLength(0);
+ await page.getByRole('button',{name:'Etapa 2: Creators',exact:true}).click();await expect(page.getByLabel('Idiomas — UGC',{exact:true})).toHaveValue('Português');await expect(page.getByLabel('Idiomas — UGC',{exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'Etapa 4: Condições',exact:true}).click();await expect(page.getByLabel('Planejar uso em mídia paga — UGC',{exact:true})).toBeChecked();await expect(page.getByLabel('Planejar uso em mídia paga — UGC',{exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'Etapa 4: Condições',exact:true}).click();await expect(page.getByLabel('Remuneração por produção (R$) — UGC',{exact:true})).toHaveValue('100,00');await expect(page.getByLabel('Remuneração por produção (R$) — UGC',{exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'Etapa 5: Revisão e envio',exact:true}).click();await expect(page.getByRole('button',{name:'Salvar rascunho',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Novo rascunho',exact:true})).toHaveCount(0);expect(state.requests).toHaveLength(0);
+});
+
+test('Jornadas: nova campanha, foco e revisão',async({page})=>{
+ const state=await setup(page);
+ await page.getByRole('link',{name:'Criar campanha',exact:true}).click();
+ const title=page.getByLabel('Título da campanha',{exact:true});
+ await expect(title).toBeVisible();
+ await expect(page.locator('.campaign-steps button')).toHaveCount(5);
+ await title.fill('Teste de revisão');
+ await page.getByRole('button',{name:'Salvar rascunho'}).click();
+ await expect(page.getByRole('status')).toContainText('Rascunho salvo');
+ expect(state.requests).toHaveLength(1);
+ let submitted=false;await page.route('**/rest/v1/rpc/campaign_review_states',r=>r.fulfill({json:submitted?{[state.rows[0].id]:'Em análise'}:{}}));
+ await page.route('**/rest/v1/rpc/request_campaign_review',r=>{submitted=true;return r.fulfill({json:[]})});
+ await page.getByRole('button',{name:'Etapa 5: Revisão e envio'}).click();
+ await page.getByRole('button',{name:'Enviar para análise'}).click();
+ await expect(page.getByRole('status')).toContainText('Versão enviada');
 });

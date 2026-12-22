@@ -1,6 +1,8 @@
 # PRD Diderot — produto, implementação e próximos passos
 
-**Versão:** 1.17 — Ship Mode e contrato mínimo UGC + lojas · **Atualizado em:** 19/11/2026 · **Base de implementação:** incrementos 26–47; diagnóstico 48, nos ambientes e limites de suas evidências; [plano de lançamento do MVP](PLANO-LANCAMENTO-MVP.md) e [mapa de telas e fluxos](TELAS-FLUXOS-SHOPMY.md).
+**22/12/2026 · Em revisão.** Consulte as [jornadas de shopper, creator, marca e administração](JORNADAS-UX.md) para as alterações de interface, migração, verificações e pendências do piloto. O MVP-011 foi publicado em 11/12 e o MVP-012 segue em homologação.
+
+**Versão:** 1.18 — Ship Mode e contrato mínimo UGC + lojas · **Atualizado em:** 22/12/2026 · **Base de implementação:** incrementos 26–47; diagnóstico 48, nos ambientes e limites de suas evidências; [plano de lançamento do MVP](PLANO-LANCAMENTO-MVP.md) e [mapa de telas e fluxos](TELAS-FLUXOS-SHOPMY.md).
 
 **Estado:** documento de referência para desenvolvimento. O estado implementado está documentado; as decisões de produto propostas estão identificadas e ainda precisam ser validadas. Não representa conclusão dos módulos futuros nem lançamento integral do MVP.
 

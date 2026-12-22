@@ -74,7 +74,7 @@ function ApplicationsWorkspace({opportunity,userId,canApply}:{opportunity?:Oppor
       {!opportunity&&<><h2><Link href={'/campanhas/'+row.campaign_id}>{row.title}</Link></h2><p>{row.brand}</p></>}
       <CampaignApplicationStatus application={row}/>
     </article>)}</div>}
-    {!opportunity&&!loading&&!error&&rows.length===0&&<p>Nenhuma candidatura nesta página.</p>}
+    {!opportunity&&!loading&&!error&&rows.length===0&&<p>Nenhuma candidatura para mostrar. Explore as campanhas e escolha seu próximo trabalho.</p>}
     {!opportunity&&(page>0||rows.length>campaignPageSize)&&<nav className="campaign-actions" aria-label="Páginas de candidaturas">
       <button disabled={page===0||loading} onClick={()=>setPage(value=>value-1)}>Página anterior</button>
       <button disabled={rows.length<=campaignPageSize||loading} onClick={()=>setPage(value=>value+1)}>Próxima página</button>

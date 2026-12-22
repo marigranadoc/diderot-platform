@@ -1,0 +1,497 @@
+/* Shared workspaces. Editorial type and photography remain on public surfaces. */
+:root {
+  --dd-stroke: #e3e3de;
+  --dd-paper: #f7f7f4;
+  --dd-ink: #21211f;
+}
+.dd-loading {
+  display: block;
+  width: 88px;
+  height: 28px;
+  background: #8882;
+  border-radius: 6px;
+}
+.profile-workspace {
+  align-items: stretch;
+}
+.profile-workspace .profile-workspace-sidebar {
+  padding: 24px 14px;
+}
+.profile-workspace .profile-workspace-sidebar nav {
+  gap: 2px;
+  margin-top: 14px;
+}
+.profile-workspace .profile-workspace-sidebar nav a {
+  padding: 10px;
+  gap: 10px;
+  line-height: 1.35;
+}
+.profile-workspace .profile-workspace-sidebar a[aria-current='page'] {
+  box-shadow: inset 2px 0 0 currentColor;
+}
+.profile-workspace-content,
+.profile-workspace-content > * {
+  min-width: 0;
+}
+.profile-workspace-content :is(.creator-dashboard, .brand-catalog, .account-setup, .account-card, .section) {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.profile-workspace-content main.section {
+  padding: 32px clamp(20px, 3vw, 48px);
+}
+.profile-workspace-content .creator-dashboard {
+  padding: 0;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.profile-workspace-content .creator-dashboard > * {
+  margin-block: 0;
+}
+.profile-workspace-content h1,
+.dd-ops h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+}
+.profile-workspace-content .ux-dashboard-hero {
+  padding: 0;
+  border: 0;
+  gap: 12px;
+}
+.profile-workspace-content .ux-checklist {
+  padding: 18px 22px;
+  border: 1px solid var(--dd-stroke);
+  box-shadow: none;
+  border-radius: 12px;
+}
+.ux-checklist summary,
+.dd-filters summary,
+.dd-lists summary {
+  font-weight: 550;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 12px 0;
+}
+.profile-workspace-content :is(.service-card, .ux-action-card),
+.dd-directory a {
+  border: 1px solid var(--dd-stroke);
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.profile-workspace-content :is(.ux-action-card, .service-card) h2 {
+  font-size: 20px;
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+.profile-workspace-content .ux-action-card:hover,
+.dd-directory a:hover {
+  border-color: #777;
+}
+.profile-workspace-content .campaign-actions,
+.dd-filters .campaign-actions,
+.dd-work {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+.campaign-actions :is(button, a),
+.brand-toolbar button,
+.brand-organization-list button,
+.shop-publish-actions button,
+.dd-lists button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.dd-work {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(232px, 100%), 1fr));
+  gap: 12px;
+}
+.dd-work a {
+  padding: 18px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--dd-stroke);
+  border-radius: 12px;
+  background: var(--dd-paper);
+  font-weight: 550;
+}
+.dd-work a:hover,
+.dd-lists button[aria-pressed='true'] {
+  background: var(--dd-ink);
+  color: white;
+}
+.dd-work svg,
+.campaign-actions svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.dd-shelf {
+  margin-block: 32px;
+}
+.dd-shelf h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.dd-products,
+.dd-directory {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.dd-directory {
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+}
+.dd-directory a {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.dd-directory .shop-image,
+.dd-monogram,
+.dd-directory img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.dd-monogram {
+  display: grid;
+  place-items: center;
+  background: #eeebe5;
+  font:
+    32px Georgia,
+    serif;
+}
+.dd-products a {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.dd-products .product-photo {
+  aspect-ratio: 4/5;
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.dd-products small {
+  color: #65645f;
+}
+.dd-note,
+.dd-lists {
+  background: var(--dd-paper);
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin-block: 16px;
+}
+.dd-filters {
+  border-bottom: 1px solid var(--dd-stroke);
+  padding-block: 6px;
+}
+.dd-field,
+.dd-filters label,
+.dd-lists label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+.dd-field input,
+.dd-filters :is(select, input:not([type='checkbox'])),
+.dd-lists input:not([type='checkbox']) {
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 46px;
+  max-width: 100%;
+  background: white;
+}
+.dd-field input {
+  width: 100%;
+}
+.dd-lists button {
+  padding-inline: 12px;
+  border: 1px solid var(--dd-stroke);
+  border-radius: 8px;
+}
+.dd-ops,
+.page-shell:has(.dd-ops) > .dd-work {
+  max-width: 1160px;
+  margin: auto;
+  padding: 28px 24px 0;
+}
+.dd-campaigns .campaign-workspace,
+.campaign-workspace .campaign-form {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  scroll-margin-top: 100px;
+}
+.campaign-workspace:has(.campaign-form) > .campaign-actions {
+  display: none;
+}
+.campaign-workspace .campaign-steps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.campaign-workspace progress {
+  width: 100%;
+  accent-color: #335648;
+  height: 6px;
+}
+.campaign-workspace .campaign-form :is(fieldset, section, div, label) {
+  min-width: 0;
+}
+.campaign-form .campaign-actions button {
+  border: 1px solid var(--dd-stroke);
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+.campaign-list .service-card > button {
+  min-height: 44px;
+  padding: 6px 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.profile-workspace input:is([type='checkbox'], [type='radio']),
+.dd-filters input[type='checkbox'] {
+  width: 20px !important;
+  min-width: 20px !important;
+  max-width: 20px;
+  height: 20px !important;
+  min-height: 20px !important;
+  flex: none;
+  accent-color: var(--dd-ink);
+}
+.shop-social-row label svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.dd-media {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  background: var(--dd-paper);
+  border-radius: 8px;
+}
+body :focus-visible {
+  outline: 2px solid #527760;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .dd-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+}
+@media (max-width: 767px) {
+  html {
+    scroll-padding-block: 78px calc(105px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.ux-mobile-nav) {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  .profile-workspace-content main.section {
+    padding: 20px 16px 32px;
+  }
+  .profile-workspace-content .creator-dashboard {
+    gap: 16px;
+  }
+  .profile-workspace-content .campaign-actions {
+    gap: 6px 12px;
+  }
+  .profile-workspace-content .campaign-actions .dark-button {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+  .profile-workspace-content :is(.service-card, .ux-action-card) {
+    padding: 16px;
+  }
+  .profile-workspace-content .profile-workspace-sidebar nav a {
+    font-size: 13px;
+  }
+  .profile-workspace-content .ux-actions-grid,
+  .profile-workspace-content .campaign-list,
+  .campaign-workspace .campaign-dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .ux-mobile-nav a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+    line-height: 1.2;
+    padding: 6px 1px;
+  }
+  body .ux-mobile-nav a:has(span) {
+    flex: 1 1 auto;
+  }
+  .campaign-workspace .campaign-steps {
+    display: flex;
+    gap: 4px;
+  }
+  .campaign-workspace .campaign-steps li {
+    flex: 1;
+  }
+  .campaign-workspace .campaign-steps button {
+    font-size: 0;
+    padding: 0;
+    text-align: center;
+    min-height: 44px;
+  }
+  .campaign-workspace .campaign-steps button:before {
+    content: attr(data-number);
+    font-size: 14px;
+  }
+  .campaign-workspace .campaign-form {
+    padding: 15px;
+    margin: 0;
+  }
+  .campaign-workspace .campaign-form .campaign-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .catalog .favorite {
+    width: 44px;
+    height: 44px;
+  }
+  body .catalog .tabs button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  body .catalog .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  body .catalog .search {
+    min-height: 46px;
+  }
+  body .catalog .sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  body .catalog .sort select {
+    height: 44px;
+    width: auto;
+    max-width: 100%;
+  }
+  body
+    :is(.profile-workspace, .catalog, .dd-lists, .dd-filters, .account-card)
+    :is(input:not([type='checkbox'], [type='radio']), textarea, select) {
+    font-size: 16px !important;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .profile-workspace :is(button, a, input),
+  .catalog :is(button, input) {
+    scroll-margin-block: 20px;
+  }
+  .profile-workspace-content .ux-step-actions {
+    position: static;
+  }
+  .dd-directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dd-note,
+  .dd-lists {
+    padding: 10px 14px;
+  }
+}
+.organization-team,
+.campaign-workspace {
+  scroll-margin-top: 100px;
+}
+.dd-timeline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+}
+.dd-timeline li {
+  padding: 9px 14px;
+  background: var(--dd-paper);
+  border-radius: 20px;
+  font-size: 13px;
+}
+.dd-timeline li:not(:last-child):after {
+  content: ' →';
+  color: #666;
+}
+.dd-play {
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  background: var(--dd-paper);
+  width: 100%;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.dd-shop-preview {
+  display: none;
+}
+@media (min-width: 1360px) {
+  .shop-management-grid:has(.dd-shop-preview) {
+    grid-template-columns: 165px minmax(0, 1fr) minmax(220px, 26%);
+    gap: 18px;
+  }
+  .dd-shop-preview {
+    display: grid;
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    gap: 14px;
+    text-align: center;
+    border: 1px solid var(--dd-stroke);
+    border-radius: 18px;
+    padding: 22px 14px;
+    background: var(--dd-paper);
+    overflow-wrap: anywhere;
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+  }
+  .dd-shop-preview .shop-avatar {
+    margin: auto;
+    width: 72px;
+    height: 72px;
+  }
+  .dd-shop-preview h3 {
+    font-size: 26px;
+    line-height: 1.12;
+  }
+  .dd-shop-preview .campaign-actions {
+    justify-content: center;
+  }
+  .dd-shop-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .dd-shop-items img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+}
